@@ -1,5 +1,6 @@
 import { Link, router } from "expo-router";
-import { useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -12,13 +13,14 @@ import {
 } from "react-native";
 
 import { signIn, signUp } from "@/services/auth.service";
-import { getUsernameValidationError } from "@/utils/username";
+import {
+  createAuthFormSchema,
+  type AuthFormValues,
+} from "@/utils/auth-form-schema";
 
 type AuthFormProps = {
   mode: "login" | "register";
 };
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function getAuthErrorMessage(error: unknown, isRegister: boolean): string {
   const code =
@@ -54,63 +56,36 @@ function getAuthErrorMessage(error: unknown, isRegister: boolean): string {
 
 export default function AuthForm({ mode }: AuthFormProps) {
   const isRegister = mode === "register";
-  const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [passwordConfirmation, setPasswordConfirmation] = useState("");
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const {
+    clearErrors,
+    control,
+    formState: { errors, isSubmitting },
+    handleSubmit,
+    setError,
+  } = useForm<AuthFormValues>({
+    defaultValues: {
+      username: "",
+      email: "",
+      password: "",
+      passwordConfirmation: "",
+    },
+    resolver: zodResolver(createAuthFormSchema(mode)),
+  });
 
-  async function handleSubmit() {
-    const trimmedUsername = username.trim();
-    const trimmedEmail = email.trim();
-    const usernameValidationMessage = isRegister
-      ? getUsernameValidationError(username)
-      : null;
-    let validationMessage: string | null = null;
-
-    if (usernameValidationMessage) {
-      validationMessage = usernameValidationMessage;
-    } else if (!trimmedEmail) {
-      validationMessage = "Wpisz swój adres e-mail.";
-    } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      validationMessage = "Wpisz poprawny adres e-mail.";
-    } else if (!password) {
-      validationMessage = "Wpisz hasło.";
-    } else if (password.length < 6) {
-      validationMessage = "Hasło musi mieć co najmniej 6 znaków.";
-    } else if (isRegister && !passwordConfirmation) {
-      validationMessage = "Powtórz hasło.";
-    } else if (isRegister && password !== passwordConfirmation) {
-      validationMessage = "Podane hasła nie są takie same.";
-    }
-
-    if (validationMessage) {
-      setErrorMessage(validationMessage);
-      return;
-    }
-
-    setErrorMessage(null);
-    setIsSubmitting(true);
-
+  async function onSubmit(values: AuthFormValues) {
     try {
       if (isRegister) {
-        await signUp(trimmedEmail, password, trimmedUsername);
+        await signUp(values.email, values.password, values.username.trim());
       } else {
-        await signIn(trimmedEmail, password);
+        await signIn(values.email, values.password);
       }
 
       router.replace("/(tabs)/profile");
     } catch (error) {
-      setErrorMessage(getAuthErrorMessage(error, isRegister));
-    } finally {
-      setIsSubmitting(false);
-    }
-  }
-
-  function clearError() {
-    if (errorMessage) {
-      setErrorMessage(null);
+      setError("root.server", {
+        type: "server",
+        message: getAuthErrorMessage(error, isRegister),
+      });
     }
   }
 
@@ -146,19 +121,37 @@ export default function AuthForm({ mode }: AuthFormProps) {
                   <Text className="font-semibold text-slate-800">
                     Nazwa użytkownika
                   </Text>
-                  <TextInput
-                    accessibilityLabel="Nazwa użytkownika"
-                    autoCapitalize="none"
-                    autoComplete="username"
-                    autoCorrect={false}
-                    className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base text-slate-900"
-                    onChangeText={(value) => {
-                      setUsername(value);
-                      clearError();
-                    }}
-                    placeholder="np. aqua_123"
-                    placeholderTextColor="#94a3b8"
-                    value={username}
+                  <Controller
+                    control={control}
+                    name="username"
+                    render={({ field, fieldState }) => (
+                      <>
+                        <TextInput
+                          accessibilityLabel="Nazwa użytkownika"
+                          autoCapitalize="none"
+                          autoComplete="username"
+                          autoCorrect={false}
+                          className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base text-slate-900"
+                          onBlur={field.onBlur}
+                          onChangeText={(value) => {
+                            field.onChange(value);
+                            clearErrors("root.server");
+                          }}
+                          placeholder="np. aqua_123"
+                          placeholderTextColor="#94a3b8"
+                          ref={field.ref}
+                          value={field.value}
+                        />
+                        {fieldState.error ? (
+                          <Text
+                            accessibilityRole="alert"
+                            className="text-sm leading-5 text-red-700"
+                          >
+                            {fieldState.error.message}
+                          </Text>
+                        ) : null}
+                      </>
+                    )}
                   />
                   <Text className="text-sm leading-5 text-slate-500">
                     3–20 znaków: litery, cyfry i znak podkreślenia. Wielkość
@@ -171,40 +164,76 @@ export default function AuthForm({ mode }: AuthFormProps) {
                 <Text className="font-semibold text-slate-800">
                   Adres e-mail
                 </Text>
-                <TextInput
-                  accessibilityLabel="Adres e-mail"
-                  autoCapitalize="none"
-                  autoComplete="email"
-                  autoCorrect={false}
-                  className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base text-slate-900"
-                  keyboardType="email-address"
-                  onChangeText={(value) => {
-                    setEmail(value);
-                    clearError();
-                  }}
-                  placeholder="np. jan@example.com"
-                  placeholderTextColor="#94a3b8"
-                  value={email}
+                <Controller
+                  control={control}
+                  name="email"
+                  render={({ field, fieldState }) => (
+                    <>
+                      <TextInput
+                        accessibilityLabel="Adres e-mail"
+                        autoCapitalize="none"
+                        autoComplete="email"
+                        autoCorrect={false}
+                        className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base text-slate-900"
+                        keyboardType="email-address"
+                        onBlur={field.onBlur}
+                        onChangeText={(value) => {
+                          field.onChange(value);
+                          clearErrors("root.server");
+                        }}
+                        placeholder="np. jan@example.com"
+                        placeholderTextColor="#94a3b8"
+                        ref={field.ref}
+                        value={field.value}
+                      />
+                      {fieldState.error ? (
+                        <Text
+                          accessibilityRole="alert"
+                          className="text-sm leading-5 text-red-700"
+                        >
+                          {fieldState.error.message}
+                        </Text>
+                      ) : null}
+                    </>
+                  )}
                 />
               </View>
 
               <View className="gap-2">
                 <Text className="font-semibold text-slate-800">Hasło</Text>
-                <TextInput
-                  accessibilityLabel="Hasło"
-                  autoCapitalize="none"
-                  autoComplete={
-                    isRegister ? "new-password" : "current-password"
-                  }
-                  className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base text-slate-900"
-                  onChangeText={(value) => {
-                    setPassword(value);
-                    clearError();
-                  }}
-                  placeholder="Co najmniej 6 znaków"
-                  placeholderTextColor="#94a3b8"
-                  secureTextEntry
-                  value={password}
+                <Controller
+                  control={control}
+                  name="password"
+                  render={({ field, fieldState }) => (
+                    <>
+                      <TextInput
+                        accessibilityLabel="Hasło"
+                        autoCapitalize="none"
+                        autoComplete={
+                          isRegister ? "new-password" : "current-password"
+                        }
+                        className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base text-slate-900"
+                        onBlur={field.onBlur}
+                        onChangeText={(value) => {
+                          field.onChange(value);
+                          clearErrors("root.server");
+                        }}
+                        placeholder="Co najmniej 6 znaków"
+                        placeholderTextColor="#94a3b8"
+                        ref={field.ref}
+                        secureTextEntry
+                        value={field.value}
+                      />
+                      {fieldState.error ? (
+                        <Text
+                          accessibilityRole="alert"
+                          className="text-sm leading-5 text-red-700"
+                        >
+                          {fieldState.error.message}
+                        </Text>
+                      ) : null}
+                    </>
+                  )}
                 />
               </View>
 
@@ -213,29 +242,47 @@ export default function AuthForm({ mode }: AuthFormProps) {
                   <Text className="font-semibold text-slate-800">
                     Powtórz hasło
                   </Text>
-                  <TextInput
-                    accessibilityLabel="Powtórz hasło"
-                    autoCapitalize="none"
-                    autoComplete="new-password"
-                    className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base text-slate-900"
-                    onChangeText={(value) => {
-                      setPasswordConfirmation(value);
-                      clearError();
-                    }}
-                    placeholder="Wpisz hasło ponownie"
-                    placeholderTextColor="#94a3b8"
-                    secureTextEntry
-                    value={passwordConfirmation}
+                  <Controller
+                    control={control}
+                    name="passwordConfirmation"
+                    render={({ field, fieldState }) => (
+                      <>
+                        <TextInput
+                          accessibilityLabel="Powtórz hasło"
+                          autoCapitalize="none"
+                          autoComplete="new-password"
+                          className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base text-slate-900"
+                          onBlur={field.onBlur}
+                          onChangeText={(value) => {
+                            field.onChange(value);
+                            clearErrors("root.server");
+                          }}
+                          placeholder="Wpisz hasło ponownie"
+                          placeholderTextColor="#94a3b8"
+                          ref={field.ref}
+                          secureTextEntry
+                          value={field.value}
+                        />
+                        {fieldState.error ? (
+                          <Text
+                            accessibilityRole="alert"
+                            className="text-sm leading-5 text-red-700"
+                          >
+                            {fieldState.error.message}
+                          </Text>
+                        ) : null}
+                      </>
+                    )}
                   />
                 </View>
               ) : null}
 
-              {errorMessage ? (
+              {errors.root?.server?.message ? (
                 <Text
                   accessibilityRole="alert"
                   className="rounded-xl bg-red-50 px-4 py-3 text-sm leading-5 text-red-700"
                 >
-                  {errorMessage}
+                  {errors.root.server.message}
                 </Text>
               ) : null}
 
@@ -243,7 +290,9 @@ export default function AuthForm({ mode }: AuthFormProps) {
                 accessibilityRole="button"
                 className="mt-1 flex-row items-center justify-center gap-2 rounded-2xl bg-sky-600 px-4 py-4 disabled:opacity-60"
                 disabled={isSubmitting}
-                onPress={handleSubmit}
+                onPress={() => {
+                  void handleSubmit(onSubmit)();
+                }}
               >
                 {isSubmitting ? <ActivityIndicator color="white" /> : null}
                 <Text className="font-bold text-white">
