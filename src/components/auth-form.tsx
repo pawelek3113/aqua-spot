@@ -124,7 +124,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
         contentContainerStyle={{ flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
       >
-        <View className="flex-grow justify-center px-6 py-10">
+        <View className="grow justify-center px-6 py-10">
           <View className="w-full max-w-md self-center">
             <View className="mb-8">
               <Text className="text-sm font-bold tracking-widest text-sky-700 uppercase">
