@@ -24,40 +24,40 @@ export default function ProfileScreen() {
   }
 
   return (
-    <View className="flex-1 bg-slate-50 px-6 py-10">
+    <View className="flex-1 bg-background px-6 py-10">
       <View className="w-full max-w-md self-center">
-        <Text className="text-3xl font-bold text-slate-900">Profil</Text>
+        <Text className="text-3xl font-bold text-foreground">Profil</Text>
 
         {isLoading ? (
-          <View className="mt-8 items-center rounded-3xl bg-white p-8">
-            <ActivityIndicator color="#0284c7" />
-            <Text className="mt-3 text-slate-600">Ładowanie profilu…</Text>
+          <View className="mt-8 items-center rounded-3xl bg-card p-8">
+            <ActivityIndicator />
+            <Text className="mt-3 text-muted-foreground">Ładowanie profilu…</Text>
           </View>
         ) : user ? (
-          <View className="mt-6 gap-5 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+          <View className="mt-6 gap-5 rounded-3xl border border-border bg-card p-6 shadow-sm">
             <View>
-              <Text className="text-xl font-bold text-slate-900">
+              <Text className="text-xl font-bold text-card-foreground">
                 Witaj{user.username ? `, ${user.username}` : ""}!
               </Text>
-              <Text className="mt-2 text-slate-600">
+              <Text className="mt-2 text-muted-foreground">
                 Jesteś zalogowany(-a) na konto:
               </Text>
             </View>
 
-            <View className="rounded-2xl bg-slate-50 p-4">
-              <Text className="text-sm font-semibold text-slate-500">
+            <View className="rounded-2xl bg-muted p-4">
+              <Text className="text-sm font-semibold text-muted-foreground">
                 Nazwa użytkownika
               </Text>
-              <Text className="mt-1 text-base font-medium text-slate-900">
+              <Text className="mt-1 text-base font-medium text-card-foreground">
                 {user.username ? `@${user.username}` : "Nie ustawiono"}
               </Text>
             </View>
 
-            <View className="rounded-2xl bg-slate-50 p-4">
-              <Text className="text-sm font-semibold text-slate-500">
+            <View className="rounded-2xl bg-muted p-4">
+              <Text className="text-sm font-semibold text-muted-foreground">
                 Adres e-mail
               </Text>
-              <Text className="mt-1 text-base font-medium text-slate-900">
+              <Text className="mt-1 text-base font-medium text-card-foreground">
                 {user.email ?? "Brak adresu e-mail"}
               </Text>
             </View>
@@ -65,7 +65,7 @@ export default function ProfileScreen() {
             {errorMessage ? (
               <Text
                 accessibilityRole="alert"
-                className="rounded-xl bg-red-50 px-4 py-3 text-sm leading-5 text-red-700"
+                className="rounded-xl bg-muted px-4 py-3 text-sm leading-5 text-destructive"
               >
                 {errorMessage}
               </Text>
@@ -73,36 +73,36 @@ export default function ProfileScreen() {
 
             <Pressable
               accessibilityRole="button"
-              className="flex-row items-center justify-center gap-2 rounded-2xl bg-slate-900 px-4 py-4 disabled:opacity-60"
+              className="flex-row items-center justify-center gap-2 rounded-2xl bg-secondary px-4 py-4 disabled:opacity-60"
               disabled={isSigningOut}
               onPress={handleSignOut}
             >
-              {isSigningOut ? <ActivityIndicator color="white" /> : null}
-              <Text className="font-bold text-white">
+              {isSigningOut ? <ActivityIndicator /> : null}
+              <Text className="font-bold text-secondary-foreground">
                 {isSigningOut ? "Wylogowywanie…" : "Wyloguj się"}
               </Text>
             </Pressable>
           </View>
         ) : (
-          <View className="mt-6 gap-5 rounded-3xl border border-slate-100 bg-white p-6 shadow-sm">
+          <View className="mt-6 gap-5 rounded-3xl border border-border bg-card p-6 shadow-sm">
             <View>
-              <Text className="text-xl font-bold text-slate-900">
+              <Text className="text-xl font-bold text-card-foreground">
                 Zaloguj się, aby kontynuować
               </Text>
-              <Text className="mt-2 leading-6 text-slate-600">
+              <Text className="mt-2 leading-6 text-muted-foreground">
                 Zaloguj się lub utwórz konto, aby korzystać z Aqua Spot.
               </Text>
             </View>
 
             <Link
               href="/(auth)/login"
-              className="rounded-2xl bg-sky-600 px-4 py-4 text-center font-bold text-white"
+              className="rounded-2xl bg-primary px-4 py-4 text-center font-bold text-primary-foreground"
             >
               Zaloguj się
             </Link>
             <Link
               href="/(auth)/register"
-              className="rounded-2xl bg-slate-900 px-4 py-4 text-center font-bold text-white"
+              className="rounded-2xl bg-secondary px-4 py-4 text-center font-bold text-secondary-foreground"
             >
               Utwórz konto
             </Link>
