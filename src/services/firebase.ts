@@ -7,7 +7,11 @@ import {
   getReactNativePersistence,
   initializeAuth,
 } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import {
+  type Firestore,
+  getFirestore,
+  initializeFirestore,
+} from "firebase/firestore";
 
 const firebaseConfig = {
   apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
@@ -30,5 +34,16 @@ try {
   authInstance = getAuth(app);
 }
 
+let dbInstance: Firestore;
+try {
+  dbInstance = initializeFirestore(app, {
+    experimentalForceLongPolling: true,
+    // @ts-ignore supported at runtime in Firestore JS SDK to fix RN Android streaming
+    useFetchStreams: false,
+  });
+} catch {
+  dbInstance = getFirestore(app);
+}
+
 export const auth = authInstance;
-export const db = getFirestore(app);
+export const db = dbInstance;
