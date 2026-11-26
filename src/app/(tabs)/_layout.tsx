@@ -2,7 +2,10 @@ import { NativeTabs } from "expo-router/native-tabs";
 
 export default function TabsLayout() {
   return (
-    <NativeTabs>
+    <NativeTabs
+      blurEffect="systemChromeMaterial"
+      disableTransparentOnScrollEdge
+    >
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Mapa</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon

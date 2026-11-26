@@ -1,26 +1,10 @@
-import { Link } from "expo-router";
-import { Text, View } from "react-native";
+import { Map } from "@/components/map";
+import { View } from "react-native";
 
 export default function MapScreen() {
   return (
-    <View className="flex-1 items-center justify-center gap-4 bg-white px-6">
-      <Text className="text-2xl font-bold text-slate-900">Aqua Spot Map</Text>
-      <Text className="text-center text-slate-500">PLACEHOLDER (Issue #3)</Text>
-
-      <View className="mt-4 flex-row gap-4">
-        <Link
-          href="/spot/demo-1"
-          className="rounded-xl bg-sky-600 px-4 py-2.5 font-semibold text-white"
-        >
-          Test Spot Details
-        </Link>
-        <Link
-          href="/spot/new"
-          className="rounded-xl bg-slate-900 px-4 py-2.5 font-semibold text-white"
-        >
-          Add Spot
-        </Link>
-      </View>
+    <View className="flex-1 bg-background">
+      <Map />
     </View>
   );
 }
