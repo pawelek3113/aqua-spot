@@ -1,5 +1,5 @@
 import { useLocation } from "@/hooks/use-location";
-import { useEffect, useRef } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 import MapView from "react-native-maps";
 
 const DEFAULT_REGION = {
@@ -9,7 +9,11 @@ const DEFAULT_REGION = {
   longitudeDelta: 7.0,
 };
 
-export const Map = () => {
+type MapProps = {
+  children?: ReactNode;
+};
+
+export const Map = ({ children }: MapProps) => {
   const mapRef = useRef<MapView>(null);
   const { coords } = useLocation();
 
@@ -29,11 +33,15 @@ export const Map = () => {
 
   return (
     <MapView
+      ref={mapRef}
       style={{ flex: 1 }}
       showsCompass
       initialRegion={DEFAULT_REGION}
       showsUserLocation
-      ref={mapRef}
-    />
+      showsMyLocationButton={false}
+      toolbarEnabled={false}
+    >
+      {children}
+    </MapView>
   );
 };
