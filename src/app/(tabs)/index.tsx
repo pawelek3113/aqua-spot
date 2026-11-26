@@ -16,13 +16,17 @@ const SPOT_STATUS_COLOR: Record<SpotStatus, string> = {
 } as const;
 
 export default function MapScreen() {
-  const { spots, isLoading, error } = useSpots();
+  // const { spots, isLoading, error } = useSpots();
+  const { spots } = useSpots();
   const router = useRouter();
   const colorScheme = useColorScheme();
   const colors = THEME_COLORS[colorScheme === "dark" ? "dark" : "light"];
   // TODO: toasts?
 
-  const handleFindNearest = async ({ mapRef, getUserCoords }: MapActionContext) => {
+  const handleFindNearest = async ({
+    mapRef,
+    getUserCoords,
+  }: MapActionContext) => {
     const userCoords = await getUserCoords();
     if (!userCoords) {
       Alert.alert(
@@ -75,7 +79,8 @@ export default function MapScreen() {
             ),
             onPress: () => router.push("/spot/new"),
             accessibilityLabel: "Dodaj nowy punkt wody",
-            accessibilityHint: "Otwiera formularz dodawania nowego dystrybutora wody",
+            accessibilityHint:
+              "Otwiera formularz dodawania nowego dystrybutora wody",
           },
           {
             content: (
