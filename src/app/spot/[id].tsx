@@ -1,63 +1,44 @@
-import { useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
 import {
-  Text,
-  View,
   ActivityIndicator,
   Linking,
   Platform,
   Pressable,
   ScrollView,
+  Text,
+  View,
 } from "react-native";
-import { useEffect, useState } from "react";
+import { useLocalSearchParams } from "expo-router";
+
 import { StarRating } from "@/components/ui/star-rating";
-import { MOCK_REVIEWS, MOCK_SPOTS } from "@/constants/mock-spots";
-import { WATER_TYPE_LABELS } from "@/constants/spot-labels";
-import { getSpotById, getSpotReviews } from "@/services/spots.service";
-import type { Review, Spot } from "@/types/spot";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { WATER_TYPE_LABELS } from "@/constants/spot-labels";
+import { useSpot } from "@/hooks/use-spots";
+import { getSpotReviews } from "@/services/spots.service";
+import type { Review } from "@/types/spot";
 
 export default function SpotDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
 
-  const [spot, setSpot] = useState<Spot | null>(null);
+  // Pobieranie danych punktu z TanStack Query
+  const { spot, isLoading: isSpotLoading } = useSpot(id);
+
+  // Pobieranie opinii
   const [reviews, setReviews] = useState<Review[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isReviewsLoading, setIsReviewsLoading] = useState(true);
 
   useEffect(() => {
-    let isMounted = false;
+    if (!id) return;
+    let isMounted = true;
 
-    async function loadSpotData() {
-      if (!id) return;
-
-      try {
-        setIsLoading(true);
-
-        const mockSpot = MOCK_SPOTS.find((s) => s.id === id);
-        const mockReviews = MOCK_REVIEWS.filter((r) => r.spotId === id);
-
-        if (mockSpot) {
-          if (isMounted) {
-            setSpot(mockSpot);
-            setReviews(mockReviews);
-          }
-          return;
-        }
-
-        const firestoreSpot = await getSpotById(id);
-        const firestoreReviews = await getSpotReviews(id);
-
-        if (isMounted) {
-          setSpot(firestoreSpot);
-          setReviews(firestoreReviews);
-        }
-      } catch (error) {
-        console.error("Błąd podczas ładowania punktu: ", error);
-      } finally {
-        if (isMounted) setIsLoading(false);
-      }
-    }
-
-    loadSpotData();
+    getSpotReviews(id)
+      .then((data) => {
+        if (isMounted) setReviews(data);
+      })
+      .catch((err) => console.error("Błąd podczas pobierania opinii:", err))
+      .finally(() => {
+        if (isMounted) setIsReviewsLoading(false);
+      });
 
     return () => {
       isMounted = false;
@@ -66,7 +47,6 @@ export default function SpotDetailsScreen() {
 
   const handleNavigate = () => {
     if (!spot) return;
-
     const { latitude, longitude, name } = spot;
     const label = encodeURIComponent(name);
 
@@ -77,18 +57,18 @@ export default function SpotDetailsScreen() {
     });
 
     if (url) {
-      Linking.openURL(url).catch((err) => {
-        console.error("Nie udało się otworzyć map:", err);
-      });
+      Linking.openURL(url).catch((err) =>
+        console.error("Nie udało się otworzyć map:", err),
+      );
     }
   };
 
-  if (isLoading) {
+  if (isSpotLoading) {
     return (
-      <View className="flex-1 items-center justify-center bg-slate-50">
+      <View className="bg-background flex-1 items-center justify-center">
         <ActivityIndicator size="large" color="#0284c7" />
-        <Text className="mt-3 text-sm text-slate-500">
-          Ładowanie szczegółów...
+        <Text className="text-muted-foreground mt-3 text-sm">
+          Ładowanie szczegółów punktu...
         </Text>
       </View>
     );
@@ -96,12 +76,12 @@ export default function SpotDetailsScreen() {
 
   if (!spot) {
     return (
-      <View className="flex-1 items-center justify-center bg-slate-50 px-6">
-        <Text className="text-xl font-bold text-slate-800">
+      <View className="bg-background flex-1 items-center justify-center px-6">
+        <Text className="text-foreground text-xl font-bold">
           Nie znaleziono punktu
         </Text>
-        <Text className="mt-2 text-center text-slate-500">
-          Punkt o identyfikatorze {id} nie istnieje lub został usunięty.
+        <Text className="text-muted-foreground mt-2 text-center text-sm">
+          Punkt o identyfikatorze „{id}” nie istnieje w bazie.
         </Text>
       </View>
     );
@@ -111,33 +91,32 @@ export default function SpotDetailsScreen() {
 
   return (
     <ScrollView
-      className="flex-1 bg-slate-50"
+      className="bg-background flex-1"
       contentContainerClassName="p-5 pb-12"
     >
       {/* KARTA GŁÓWNA */}
-      <View className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+      <View className="border-border bg-card rounded-3xl border p-5 shadow-sm">
         <View className="flex-row items-center justify-between gap-2">
           <StatusBadge status={spot.status} />
           {spot.forPets && (
-            <View className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1">
-              <Text className="text-xs font-semibold text-amber-800">
+            <View className="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1">
+              <Text className="text-xs font-semibold text-amber-700 dark:text-amber-300">
                 🐾 Przyjazne psom
               </Text>
             </View>
           )}
         </View>
 
-        <Text className="mt-4 text-2xl font-bold text-slate-900">
+        <Text className="text-foreground mt-4 text-2xl font-bold">
           {spot.name}
         </Text>
-        <Text className="mt-1 text-sm font-medium text-sky-600">
+        <Text className="text-primary mt-1 text-sm font-medium">
           {waterTypeLabel}
         </Text>
 
-        {/* OCENA */}
         <View className="mt-3 flex-row items-center gap-2">
           <StarRating rating={spot.averageRating} size="md" />
-          <Text className="text-xs text-slate-400">
+          <Text className="text-muted-foreground text-xs">
             ({spot.ratingsCount} {spot.ratingsCount === 1 ? "opinia" : "opinii"}
             )
           </Text>
@@ -146,48 +125,50 @@ export default function SpotDetailsScreen() {
         {/* PRZYCISK NAWIGACJI */}
         <Pressable
           onPress={handleNavigate}
-          className="mt-5 flex-row items-center justify-center rounded-2xl bg-sky-600 py-3.5 active:bg-sky-700"
+          className="bg-primary mt-5 flex-row items-center justify-center rounded-2xl py-3.5 active:opacity-90"
         >
-          <Text className="text-base font-semibold text-white">
+          <Text className="text-primary-foreground text-base font-semibold">
             🧭 Nawiguj do punktu
           </Text>
         </Pressable>
       </View>
 
       {/* OPIS */}
-      <View className="mt-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-        <Text className="text-base font-bold text-slate-900">O punkcie</Text>
-        <Text className="mt-2 leading-relaxed text-slate-600">
-          {spot.description || "Brak dodatkowego opisu dla tego miejsca."}
+      <View className="border-border bg-card mt-4 rounded-3xl border p-5 shadow-sm">
+        <Text className="text-foreground text-base font-bold">O punkcie</Text>
+        <Text className="text-muted-foreground mt-2 text-sm leading-relaxed">
+          {spot.description || "Brak dodatkowego opisu dla tego ujęcia wody."}
         </Text>
       </View>
 
       {/* RECENZJE */}
-      <View className="mt-4 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+      <View className="border-border bg-card mt-4 rounded-3xl border p-5 shadow-sm">
         <View className="flex-row items-center justify-between">
-          <Text className="text-base font-bold text-slate-900">
+          <Text className="text-foreground text-base font-bold">
             Opinie użytkowników
           </Text>
-          <Text className="text-xs font-semibold text-slate-400">
+          <Text className="text-muted-foreground text-xs font-semibold">
             {reviews.length} {reviews.length === 1 ? "wpis" : "wpisów"}
           </Text>
         </View>
 
-        {reviews.length === 0 ? (
+        {isReviewsLoading ? (
+          <ActivityIndicator className="py-6" color="#0284c7" />
+        ) : reviews.length === 0 ? (
           <View className="items-center py-6">
-            <Text className="text-sm text-slate-400">
+            <Text className="text-muted-foreground text-sm">
               Brak opinii dla tego punktu.
             </Text>
-            <Text className="mt-1 text-xs text-slate-400">
+            <Text className="text-muted-foreground mt-1 text-xs">
               Bądź pierwszą osobą, która oceni to miejsce!
             </Text>
           </View>
         ) : (
-          <View className="mt-3 divide-y divide-slate-100">
+          <View className="border-border mt-3 divide-y">
             {reviews.map((rev) => (
               <View key={rev.id} className="py-3">
                 <View className="flex-row items-center justify-between">
-                  <Text className="font-semibold text-slate-800">
+                  <Text className="text-foreground font-semibold">
                     {rev.userName}
                   </Text>
                   <StarRating
@@ -197,7 +178,7 @@ export default function SpotDetailsScreen() {
                   />
                 </View>
                 {Boolean(rev.comment) && (
-                  <Text className="mt-1 text-sm text-slate-600">
+                  <Text className="text-muted-foreground mt-1 text-sm">
                     {rev.comment}
                   </Text>
                 )}

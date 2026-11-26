@@ -1,4 +1,6 @@
 import { Text, View } from "react-native";
+import { SymbolView } from "expo-symbols";
+import { cn } from "@/lib/utils";
 
 interface StarRatingProps {
   rating: number;
@@ -8,10 +10,16 @@ interface StarRatingProps {
   className?: string;
 }
 
-const SIZES = {
-  sm: { star: "text-xs", text: "text-xs" },
-  md: { star: "text-base", text: "text-sm" },
-  lg: { star: "text-xl", text: "text-base" },
+const ICON_SIZES = {
+  sm: 13,
+  md: 17,
+  lg: 22,
+};
+
+const TEXT_SIZES = {
+  sm: "text-xs",
+  md: "text-sm",
+  lg: "text-base",
 };
 
 export function StarRating({
@@ -19,32 +27,36 @@ export function StarRating({
   maxStars = 5,
   size = "md",
   showNumber = true,
-  className = "",
+  className,
 }: StarRatingProps) {
   const roundedRating = Math.round(rating);
-  const sizeConfig = SIZES[size];
-
-  const starsArray = Array.from({ length: maxStars }, (_, index) => index + 1);
+  const iconSize = ICON_SIZES[size];
+  const textSize = TEXT_SIZES[size];
+  const stars = Array.from({ length: maxStars }, (_, i) => i + 1);
 
   return (
-    <View className={`flex-row items-center gap-1 ${className}`}>
-      <View className={`flex-row`}>
-        {starsArray.map((starNumber) => {
+    <View className={cn("flex-row items-center gap-1", className)}>
+      <View className="flex-row items-center gap-0.5">
+        {stars.map((starNumber) => {
           const isFilled = starNumber <= roundedRating;
 
           return (
-            <Text
+            <SymbolView
               key={starNumber}
-              className={`${sizeConfig.star} ${isFilled ? "text-amber-400" : "text-neutral-300"}`}
-            >
-              {isFilled ? "★" : "☆"}
-            </Text>
+              name={{
+                ios: isFilled ? "star.fill" : "star",
+                android: isFilled ? "star" : "star_border",
+              }}
+              tintColor={isFilled ? "#f59e0b" : "#94a3b8"}
+              size={iconSize}
+            />
           );
         })}
       </View>
+
       {showNumber && (
         <Text
-          className={`ml-1 font-semibold text-neutral-700 ${sizeConfig.text}`}
+          className={cn("text-muted-foreground ml-1 font-semibold", textSize)}
         >
           {rating > 0 ? rating.toFixed(1) : "Brak ocen"}
         </Text>
