@@ -1,5 +1,6 @@
 import * as Location from "expo-location";
 import { useCallback, useEffect, useState } from "react";
+import { AppState } from "react-native";
 
 export interface Coords {
   latitude: number;
@@ -62,6 +63,25 @@ export function useLocation() {
 
     return () => {
       cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const subscription = AppState.addEventListener("change", (nextState) => {
+      if (nextState !== "active") return;
+
+      getCurrentCoords().then((result) => {
+        if (cancelled) return;
+        setPermissionDenied(result.denied);
+        if (result.coords) setCoords(result.coords);
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      subscription.remove();
     };
   }, []);
 
