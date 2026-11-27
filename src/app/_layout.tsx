@@ -1,15 +1,25 @@
 import { queryClient } from "@/services/query-client";
-import { QueryClientProvider } from "@tanstack/react-query";
+import { focusManager, QueryClientProvider } from "@tanstack/react-query";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
-import { useColorScheme } from "react-native";
+import { useEffect } from "react";
+import { AppState, type AppStateStatus, useColorScheme } from "react-native";
 import "../globals.css";
 
 export const unstable_settings = {
   anchor: "(tabs)",
 };
 
+function onAppStateChange(status: AppStateStatus) {
+  focusManager.setFocused(status === "active");
+}
+
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", onAppStateChange);
+    return () => subscription.remove();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
