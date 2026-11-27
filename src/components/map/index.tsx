@@ -64,7 +64,7 @@ export const Map = ({ customButtons, children }: MapProps) => {
   }, [currentCoords]);
 
   const getUserCoords = async (): Promise<Coords | null> => {
-    return (await refreshLocation()) ?? currentCoords;
+    return currentCoords ?? (await refreshLocation());
   };
 
   const handleCenterUser = async () => {

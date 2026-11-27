@@ -6,8 +6,15 @@ import { findNearestSpot } from "@/lib/geo";
 import { SpotStatus } from "@/types/spot";
 import { useRouter } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { Alert, useColorScheme, View } from "react-native";
+import {
+  ActivityIndicator,
+  Alert,
+  Text,
+  useColorScheme,
+  View,
+} from "react-native";
 import { Marker } from "react-native-maps";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const SPOT_STATUS_COLOR: Record<SpotStatus, string> = {
   broken: "#EB9A7A",
@@ -17,11 +24,13 @@ const SPOT_STATUS_COLOR: Record<SpotStatus, string> = {
 
 export default function MapScreen() {
   // const { spots, isLoading, error } = useSpots();
-  const { spots } = useSpots();
+  const { spots, isLoading } = useSpots();
   const router = useRouter();
   const colorScheme = useColorScheme();
   const colors = THEME_COLORS[colorScheme === "dark" ? "dark" : "light"];
   // TODO: toasts?
+
+  const insets = useSafeAreaInsets();
 
   const handleFindNearest = async ({
     mapRef,
@@ -67,6 +76,21 @@ export default function MapScreen() {
 
   return (
     <View className="bg-background flex-1">
+      {isLoading && (
+        <View
+          pointerEvents="none"
+          accessibilityLiveRegion="polite"
+          className="absolute inset-x-0 items-center"
+          style={{ top: insets.top + 12 }}
+        >
+          <View className="border-border bg-card/90 flex-row items-center gap-2 rounded-full border px-4 py-2">
+            <ActivityIndicator size="small" color={colors.primary} />
+            <Text className="text-foreground text-xs font-medium">
+              Wczytywanie punktów…
+            </Text>
+          </View>
+        </View>
+      )}
       <Map
         customButtons={[
           {
