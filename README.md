@@ -34,6 +34,21 @@ You can start developing by editing the files inside the **src/app** directory. 
 - If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
 - Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
 
+## Firestore rules for unique usernames
+
+Registration reserves a case-insensitive username in the `usernames` collection. Merge this block into the existing Firestore rules for your Firebase project; do not replace the rules for spots or reviews:
+
+```text
+match /usernames/{username} {
+  allow get: if request.auth != null;
+  allow list: if false;
+  allow create: if request.auth != null
+    && request.resource.data.keys().hasOnly(["uid"])
+    && request.resource.data.uid == request.auth.uid;
+  allow update, delete: if false;
+}
+```
+
 ## Learn more
 
 To learn more about developing your project with Expo, look at the following resources:

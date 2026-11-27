@@ -1,25 +1,40 @@
 import {
   createUserWithEmailAndPassword,
+  deleteUser,
   signOut as firebaseSignOut,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   updateProfile,
   type User,
 } from "firebase/auth";
+import { doc, runTransaction } from "firebase/firestore";
 
-import { auth } from "@/services/firebase";
+import { auth, db } from "@/services/firebase";
+import {
+  getUsernameValidationError,
+  normalizeUsername,
+} from "@/utils/username";
+
+const USERNAMES_COLLECTION = "usernames";
+const authStateListeners = new Set<(user: AuthUser | null) => void>();
+
+function createAuthError(code: string): Error & { code: string } {
+  const error = new Error(code) as Error & { code: string };
+  error.code = code;
+  return error;
+}
 
 export interface AuthUser {
   uid: string;
   email: string | null;
-  displayName: string | null;
+  username: string | null;
 }
 
 function toAuthUser(user: User): AuthUser {
   return {
     uid: user.uid,
     email: user.email,
-    displayName: user.displayName,
+    username: user.displayName,
   };
 }
 
@@ -38,24 +53,49 @@ export async function signIn(
 export async function signUp(
   email: string,
   password: string,
-  displayName?: string,
+  username: string,
 ): Promise<AuthUser> {
+  if (getUsernameValidationError(username)) {
+    throw createAuthError("auth/invalid-username");
+  }
+
+  const normalizedUsername = normalizeUsername(username);
   const { user } = await createUserWithEmailAndPassword(
     auth,
     email.trim(),
     password,
   );
 
-  const trimmedName = displayName?.trim();
-  if (trimmedName) {
-    await updateProfile(user, { displayName: trimmedName });
+  try {
+    await updateProfile(user, { displayName: normalizedUsername });
+
+    const usernameRef = doc(db, USERNAMES_COLLECTION, normalizedUsername);
+    await runTransaction(db, async (transaction) => {
+      const usernameSnapshot = await transaction.get(usernameRef);
+      if (usernameSnapshot.exists()) {
+        throw createAuthError("auth/username-already-in-use");
+      }
+
+      transaction.set(usernameRef, { uid: user.uid });
+    });
+  } catch (error) {
+    try {
+      await deleteUser(user);
+    } catch {
+      await firebaseSignOut(auth).catch(() => undefined);
+    }
+
+    throw error;
   }
 
-  return {
+  const authUser = {
     uid: user.uid,
     email: user.email,
-    displayName: trimmedName || user.displayName,
+    username: normalizedUsername,
   };
+
+  authStateListeners.forEach((listener) => listener(authUser));
+  return authUser;
 }
 
 export async function signOut(): Promise<void> {
@@ -69,7 +109,13 @@ export function getCurrentUser(): AuthUser | null {
 export function subscribeToAuthState(
   callback: (user: AuthUser | null) => void,
 ): () => void {
-  return onAuthStateChanged(auth, (user) => {
+  authStateListeners.add(callback);
+  const unsubscribe = onAuthStateChanged(auth, (user) => {
     callback(user ? toAuthUser(user) : null);
   });
+
+  return () => {
+    authStateListeners.delete(callback);
+    unsubscribe();
+  };
 }
