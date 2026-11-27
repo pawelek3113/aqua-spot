@@ -52,7 +52,7 @@ export const GlassButton = ({
             justifyContent: "center",
           }}
         >
-          {children}
+          <View className={cn(disabled && "opacity-35")}>{children}</View>
         </GlassView>
       ) : (
         <View className="border-border bg-card/75 size-full items-center justify-center overflow-hidden rounded-full border">
@@ -61,7 +61,7 @@ export const GlassButton = ({
             tint={colorScheme === "dark" ? "dark" : "light"}
             style={StyleSheet.absoluteFill}
           />
-          {children}
+          <View className={cn(disabled && "opacity-35")}>{children}</View>
         </View>
       )}
     </Pressable>

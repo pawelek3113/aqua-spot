@@ -90,6 +90,8 @@ export default function MapScreen() {
                 tintColor={colors.primary}
               />
             ),
+            requiresLocation: true,
+            disabled: spots.length === 0,
             onPress: handleFindNearest,
             accessibilityLabel: "Znajdź najbliższe poidełko",
             accessibilityHint:
