@@ -97,14 +97,12 @@ export default function AuthForm({ mode }: AuthFormProps) {
       <ScrollView
         className="flex-1"
         contentContainerStyle={{ flexGrow: 1 }}
+        contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
       >
         <View className="grow justify-center px-6 py-10">
           <View className="w-full max-w-md self-center">
             <View className="mb-8">
-              <Text className="text-sm font-bold tracking-widest text-primary uppercase">
-                Aqua Spot
-              </Text>
               <Text className="mt-3 text-3xl font-bold text-foreground">
                 {isRegister ? "Stwórz konto" : "Witaj ponownie"}
               </Text>
@@ -153,7 +151,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                     )}
                   />
                   <Text className="text-sm leading-5 text-muted-foreground">
-                    3–20 znaków: litery, cyfry i znak podkreślenia. Wielkość
+                    3-20 znaków: litery, cyfry i znak podkreślenia. Wielkość
                     liter nie ma znaczenia.
                   </Text>
                 </View>

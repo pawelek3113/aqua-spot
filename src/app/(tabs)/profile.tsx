@@ -1,6 +1,7 @@
 import { Link } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useAuth } from "@/hooks/use-auth";
 import { signOut } from "@/services/auth.service";
@@ -24,7 +25,10 @@ export default function ProfileScreen() {
   }
 
   return (
-    <View className="flex-1 bg-background px-6 py-10">
+    <SafeAreaView
+      edges={["top", "left", "right"]}
+      className="flex-1 bg-background px-6 py-6"
+    >
       <View className="w-full max-w-md self-center">
         <Text className="text-3xl font-bold text-foreground">Profil</Text>
 
@@ -109,6 +113,6 @@ export default function ProfileScreen() {
           </View>
         )}
       </View>
-    </View>
+    </SafeAreaView>
   );
 }

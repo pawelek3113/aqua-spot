@@ -10,7 +10,7 @@ describe("username validation", () => {
     expect(normalizeUsername(" AquaSpot_7 ")).toBe("aquaspot_7");
   });
 
-  it("accepts 3–20 letters, numbers, and underscores", () => {
+  it("accepts 3-20 letters, numbers, and underscores", () => {
     expect(getUsernameValidationError("Aqua_Spot7")).toBeNull();
     expect(getUsernameValidationError("abc")).toBeNull();
     expect(getUsernameValidationError("a".repeat(20))).toBeNull();

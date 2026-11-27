@@ -92,6 +92,7 @@ export default function SpotDetailsScreen() {
   return (
     <ScrollView
       className="bg-background flex-1"
+      contentInsetAdjustmentBehavior="automatic"
       contentContainerClassName="p-5 pb-12"
     >
       {/* KARTA GŁÓWNA */}

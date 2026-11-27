@@ -79,17 +79,9 @@ export default function NewSpotScreen() {
     <ScrollView
       className="bg-background flex-1"
       contentContainerClassName="p-5 pb-12"
+      contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
     >
-      <View className="mb-6">
-        <Text className="text-foreground text-2xl font-bold">
-          Dodaj punkt wody
-        </Text>
-        <Text className="text-muted-foreground mt-1 text-sm">
-          Podziel się nowym ujęciem wody pitnej ze społecznością.
-        </Text>
-      </View>
-
       {/* 1. NAZWA */}
       <View className="mb-5">
         <Text className="text-foreground mb-2 text-sm font-semibold">
