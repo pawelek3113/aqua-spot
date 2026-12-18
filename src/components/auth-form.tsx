@@ -14,12 +14,12 @@ import {
 } from "react-native";
 
 import { THEME_COLORS } from "@/constants/theme";
-import { signIn, signUp } from "@/services/auth.service";
-import { getAuthErrorMessage } from "@/utils/auth-errors";
 import {
   createAuthFormSchema,
   type AuthFormValues,
-} from "@/utils/auth-form-schema";
+} from "@/schemas/auth-form.schema";
+import { signIn, signUp } from "@/services/auth.service";
+import { getAuthErrorMessage } from "@/utils/auth-errors";
 
 type AuthFormProps = {
   mode: "login" | "register";
