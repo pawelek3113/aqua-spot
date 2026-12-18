@@ -91,7 +91,6 @@ export default function NewSpotScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <View className="w-full max-w-md gap-6 self-center">
-          {/* Name */}
           <View className="gap-2">
             <Text className="text-foreground text-sm font-semibold">
               Nazwa punktu <Text className="text-destructive">*</Text>
@@ -105,7 +104,6 @@ export default function NewSpotScreen() {
             />
           </View>
 
-          {/* Water type */}
           <View className="gap-2">
             <Text className="text-foreground text-sm font-semibold">
               Typ ujęcia
@@ -142,7 +140,6 @@ export default function NewSpotScreen() {
             </View>
           </View>
 
-          {/* Pet friendly toggle */}
           <View className="border-border flex-row items-center justify-between gap-4 border-y py-4">
             <View className="flex-1 flex-row items-center gap-3">
               <SymbolView
@@ -173,7 +170,6 @@ export default function NewSpotScreen() {
             />
           </View>
 
-          {/* Optional description */}
           <View className="gap-2">
             <Text className="text-foreground text-sm font-semibold">
               Dodatkowe informacje{" "}
@@ -193,7 +189,6 @@ export default function NewSpotScreen() {
             />
           </View>
 
-          {/* GPS coordinates metadata */}
           <View className="flex-row items-center gap-2 px-1">
             <SymbolView
               name={{ ios: "mappin.and.ellipse", android: "location_on" }}
@@ -207,7 +202,6 @@ export default function NewSpotScreen() {
             </Text>
           </View>
 
-          {/* Submit */}
           <Pressable
             accessibilityRole="button"
             onPress={handleSubmit}

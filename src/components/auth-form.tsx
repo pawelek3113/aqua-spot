@@ -105,85 +105,41 @@ export default function AuthForm({ mode }: AuthFormProps) {
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
       >
-        <View className="w-full max-w-md grow justify-between self-center px-7 pt-8 pb-10">
-          <View>
-            <View className="mb-8">
-              <Text className="text-foreground text-3xl font-bold tracking-tight">
-                {isRegister ? "Stwórz konto" : "Witaj ponownie"}
-              </Text>
-              <Text className="text-muted-foreground mt-2 text-base leading-6">
-                {isRegister
-                  ? "Załóż konto, aby dodawać punkty i dzielić się opiniami."
-                  : "Zaloguj się, aby wrócić do swojego konta."}
-              </Text>
-            </View>
+        <View className="w-full max-w-md grow self-center px-7 pt-4 pb-8">
+          <View className="mb-6">
+            <Text className="text-foreground text-2xl font-bold tracking-tight">
+              {isRegister ? "Stwórz konto" : "Witaj ponownie"}
+            </Text>
+            <Text className="text-muted-foreground mt-1.5 text-sm leading-5">
+              {isRegister
+                ? "Załóż konto, aby dodawać punkty i dzielić się opiniami."
+                : "Zaloguj się, aby wrócić do swojego konta."}
+            </Text>
+          </View>
 
-            <View className="gap-5">
-              {isRegister ? (
-                <View className="gap-2">
-                  <Text className="text-foreground text-sm font-semibold">
-                    Nazwa użytkownika
-                  </Text>
-                  <Controller
-                    control={control}
-                    name="username"
-                    render={({ field, fieldState }) => (
-                      <>
-                        <TextInput
-                          accessibilityLabel="Nazwa użytkownika"
-                          autoCapitalize="none"
-                          autoComplete="username"
-                          autoCorrect={false}
-                          className="border-input bg-muted text-foreground rounded-2xl border px-4 py-4 text-base"
-                          onBlur={field.onBlur}
-                          onChangeText={(value) => {
-                            field.onChange(value);
-                            clearErrors("root.server");
-                          }}
-                          placeholder="np. aqua_123"
-                          placeholderTextColor={colors.mutedForeground}
-                          ref={field.ref}
-                          value={field.value}
-                        />
-                        {fieldState.error ? (
-                          <Text
-                            accessibilityRole="alert"
-                            className="text-destructive text-sm leading-5"
-                          >
-                            {fieldState.error.message}
-                          </Text>
-                        ) : null}
-                      </>
-                    )}
-                  />
-                  <Text className="text-muted-foreground text-xs leading-5">
-                    3-20 znaków: litery, cyfry i znak podkreślenia.
-                  </Text>
-                </View>
-              ) : null}
-
-              <View className="gap-2">
+          <View className="gap-4">
+            {isRegister ? (
+              <View className="gap-1.5">
                 <Text className="text-foreground text-sm font-semibold">
-                  Adres e-mail
+                  Nazwa użytkownika
                 </Text>
                 <Controller
                   control={control}
-                  name="email"
+                  name="username"
                   render={({ field, fieldState }) => (
                     <>
                       <TextInput
-                        accessibilityLabel="Adres e-mail"
+                        accessibilityLabel="Nazwa użytkownika"
                         autoCapitalize="none"
-                        autoComplete="email"
+                        autoComplete="username"
                         autoCorrect={false}
-                        className="border-input bg-muted text-foreground rounded-2xl border px-4 py-4 text-base"
-                        keyboardType="email-address"
+                        className="border-input bg-muted text-foreground rounded-2xl border px-4 py-3.5 text-base"
                         onBlur={field.onBlur}
                         onChangeText={(value) => {
                           field.onChange(value);
                           clearErrors("root.server");
                         }}
-                        placeholder="np. jan@example.com"
+                        placeholder="np. aqua_123"
                         placeholderTextColor={colors.mutedForeground}
                         ref={field.ref}
                         value={field.value}
@@ -199,30 +155,112 @@ export default function AuthForm({ mode }: AuthFormProps) {
                     </>
                   )}
                 />
+                <Text className="text-muted-foreground text-xs leading-5">
+                  3-20 znaków: litery, cyfry i znak podkreślenia.
+                </Text>
               </View>
+            ) : null}
 
-              <View className="gap-2">
+            <View className="gap-1.5">
+              <Text className="text-foreground text-sm font-semibold">
+                Adres e-mail
+              </Text>
+              <Controller
+                control={control}
+                name="email"
+                render={({ field, fieldState }) => (
+                  <>
+                    <TextInput
+                      accessibilityLabel="Adres e-mail"
+                      autoCapitalize="none"
+                      autoComplete="email"
+                      autoCorrect={false}
+                      className="border-input bg-muted text-foreground rounded-2xl border px-4 py-3.5 text-base"
+                      keyboardType="email-address"
+                      onBlur={field.onBlur}
+                      onChangeText={(value) => {
+                        field.onChange(value);
+                        clearErrors("root.server");
+                      }}
+                      placeholder="np. jan@example.com"
+                      placeholderTextColor={colors.mutedForeground}
+                      ref={field.ref}
+                      value={field.value}
+                    />
+                    {fieldState.error ? (
+                      <Text
+                        accessibilityRole="alert"
+                        className="text-destructive text-sm leading-5"
+                      >
+                        {fieldState.error.message}
+                      </Text>
+                    ) : null}
+                  </>
+                )}
+              />
+            </View>
+
+            <View className="gap-1.5">
+              <Text className="text-foreground text-sm font-semibold">
+                Hasło
+              </Text>
+              <Controller
+                control={control}
+                name="password"
+                render={({ field, fieldState }) => (
+                  <>
+                    <TextInput
+                      accessibilityLabel="Hasło"
+                      autoCapitalize="none"
+                      autoComplete={
+                        isRegister ? "new-password" : "current-password"
+                      }
+                      className="border-input bg-muted text-foreground rounded-2xl border px-4 py-3.5 text-base"
+                      onBlur={field.onBlur}
+                      onChangeText={(value) => {
+                        field.onChange(value);
+                        clearErrors("root.server");
+                      }}
+                      placeholder="Co najmniej 6 znaków"
+                      placeholderTextColor={colors.mutedForeground}
+                      ref={field.ref}
+                      secureTextEntry
+                      value={field.value}
+                    />
+                    {fieldState.error ? (
+                      <Text
+                        accessibilityRole="alert"
+                        className="text-destructive text-sm leading-5"
+                      >
+                        {fieldState.error.message}
+                      </Text>
+                    ) : null}
+                  </>
+                )}
+              />
+            </View>
+
+            {isRegister ? (
+              <View className="gap-1.5">
                 <Text className="text-foreground text-sm font-semibold">
-                  Hasło
+                  Powtórz hasło
                 </Text>
                 <Controller
                   control={control}
-                  name="password"
+                  name="passwordConfirmation"
                   render={({ field, fieldState }) => (
                     <>
                       <TextInput
-                        accessibilityLabel="Hasło"
+                        accessibilityLabel="Powtórz hasło"
                         autoCapitalize="none"
-                        autoComplete={
-                          isRegister ? "new-password" : "current-password"
-                        }
-                        className="border-input bg-muted text-foreground rounded-2xl border px-4 py-4 text-base"
+                        autoComplete="new-password"
+                        className="border-input bg-muted text-foreground rounded-2xl border px-4 py-3.5 text-base"
                         onBlur={field.onBlur}
                         onChangeText={(value) => {
                           field.onChange(value);
                           clearErrors("root.server");
                         }}
-                        placeholder="Co najmniej 6 znaków"
+                        placeholder="Wpisz hasło ponownie"
                         placeholderTextColor={colors.mutedForeground}
                         ref={field.ref}
                         secureTextEntry
@@ -240,79 +278,39 @@ export default function AuthForm({ mode }: AuthFormProps) {
                   )}
                 />
               </View>
+            ) : null}
 
-              {isRegister ? (
-                <View className="gap-2">
-                  <Text className="text-foreground text-sm font-semibold">
-                    Powtórz hasło
-                  </Text>
-                  <Controller
-                    control={control}
-                    name="passwordConfirmation"
-                    render={({ field, fieldState }) => (
-                      <>
-                        <TextInput
-                          accessibilityLabel="Powtórz hasło"
-                          autoCapitalize="none"
-                          autoComplete="new-password"
-                          className="border-input bg-muted text-foreground rounded-2xl border px-4 py-4 text-base"
-                          onBlur={field.onBlur}
-                          onChangeText={(value) => {
-                            field.onChange(value);
-                            clearErrors("root.server");
-                          }}
-                          placeholder="Wpisz hasło ponownie"
-                          placeholderTextColor={colors.mutedForeground}
-                          ref={field.ref}
-                          secureTextEntry
-                          value={field.value}
-                        />
-                        {fieldState.error ? (
-                          <Text
-                            accessibilityRole="alert"
-                            className="text-destructive text-sm leading-5"
-                          >
-                            {fieldState.error.message}
-                          </Text>
-                        ) : null}
-                      </>
-                    )}
-                  />
-                </View>
-              ) : null}
-
-              {errors.root?.server?.message ? (
-                <Text
-                  accessibilityRole="alert"
-                  className="bg-destructive/10 text-destructive rounded-xl px-4 py-3 text-sm leading-5"
-                >
-                  {errors.root.server.message}
-                </Text>
-              ) : null}
-
-              <Pressable
-                accessibilityRole="button"
-                className="bg-primary mt-2 flex-row items-center justify-center gap-2 rounded-2xl px-4 py-4 active:opacity-85 disabled:opacity-60"
-                disabled={isSubmitting}
-                onPress={() => {
-                  void handleSubmit(onSubmit)();
-                }}
+            {errors.root?.server?.message ? (
+              <Text
+                accessibilityRole="alert"
+                className="bg-destructive/10 text-destructive rounded-xl px-4 py-3 text-sm leading-5"
               >
-                {isSubmitting ? (
-                  <ActivityIndicator color={colors.primaryForeground} />
-                ) : null}
-                <Text className="text-primary-foreground text-base font-semibold">
-                  {isSubmitting
-                    ? "Proszę czekać…"
-                    : isRegister
-                      ? "Utwórz konto"
-                      : "Zaloguj się"}
-                </Text>
-              </Pressable>
-            </View>
+                {errors.root.server.message}
+              </Text>
+            ) : null}
+
+            <Pressable
+              accessibilityRole="button"
+              className="bg-primary mt-1 flex-row items-center justify-center gap-2 rounded-2xl px-4 py-4 active:opacity-85 disabled:opacity-60"
+              disabled={isSubmitting}
+              onPress={() => {
+                void handleSubmit(onSubmit)();
+              }}
+            >
+              {isSubmitting ? (
+                <ActivityIndicator color={colors.primaryForeground} />
+              ) : null}
+              <Text className="text-primary-foreground text-base font-semibold">
+                {isSubmitting
+                  ? "Proszę czekać…"
+                  : isRegister
+                    ? "Utwórz konto"
+                    : "Zaloguj się"}
+              </Text>
+            </Pressable>
           </View>
 
-          <View className="mt-10 flex-row flex-wrap justify-center gap-1.5">
+          <View className="mt-5 flex-row flex-wrap justify-center gap-1.5">
             <Text className="text-muted-foreground text-sm">
               {isRegister ? "Masz już konto?" : "Nie masz jeszcze konta?"}
             </Text>

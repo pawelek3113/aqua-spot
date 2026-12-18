@@ -115,7 +115,6 @@ export default function SpotDetailsScreen() {
       contentContainerClassName="px-6 pt-5 pb-12"
     >
       <View className="w-full max-w-md self-center">
-        {/* Hero */}
         <View>
           <View className="flex-row flex-wrap items-center gap-2">
             <StatusBadge status={spot.status} />
@@ -178,7 +177,6 @@ export default function SpotDetailsScreen() {
           </Pressable>
         </View>
 
-        {/* Description */}
         <View className="border-border mt-7 border-t pt-6">
           <Text className="text-foreground text-base font-bold">O punkcie</Text>
           <Text className="text-muted-foreground mt-2 text-sm leading-6">
@@ -186,7 +184,6 @@ export default function SpotDetailsScreen() {
           </Text>
         </View>
 
-        {/* Reviews */}
         <View className="border-border mt-6 border-t pt-6">
           <View className="flex-row items-center justify-between">
             <Text className="text-foreground text-base font-bold">
