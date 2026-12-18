@@ -122,7 +122,8 @@ export default function SpotDetailsScreen() {
               <View className="flex-row items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1.5 dark:bg-amber-950">
                 <SymbolView
                   name={{ ios: "pawprint.fill", android: "pets" }}
-                  size={13}
+                  size={15}
+                  weight="semibold"
                   tintColor={isDark ? "#fcd34d" : "#b45309"}
                 />
                 <Text className="text-xs font-semibold text-amber-800 dark:text-amber-200">
@@ -139,17 +140,18 @@ export default function SpotDetailsScreen() {
           <View className="mt-1.5 flex-row items-center gap-1.5">
             <SymbolView
               name={{ ios: "drop.fill", android: "water_drop" }}
-              size={13}
+              size={16}
+              weight="semibold"
               tintColor={colors.primary}
             />
-            <Text className="text-primary text-sm font-medium">
+            <Text className="text-primary text-base font-medium">
               {waterTypeLabel}
             </Text>
           </View>
 
           <View className="mt-3 flex-row items-center gap-2">
             <StarRating rating={spot.averageRating} size="md" />
-            <Text className="text-muted-foreground text-xs">
+            <Text className="text-muted-foreground text-sm">
               (
               {formatPolishCount(
                 spot.ratingsCount,
@@ -164,11 +166,12 @@ export default function SpotDetailsScreen() {
           <Pressable
             accessibilityRole="button"
             onPress={handleNavigate}
-            className="bg-primary mt-6 flex-row items-center justify-center gap-2 rounded-2xl py-4 active:opacity-85"
+            className="bg-primary mt-6 flex-row items-center justify-center gap-2.5 rounded-2xl py-4 active:opacity-85"
           >
             <SymbolView
               name={{ ios: "location.north.fill", android: "navigation" }}
-              size={16}
+              size={19}
+              weight="semibold"
               tintColor={colors.primaryForeground}
             />
             <Text className="text-primary-foreground text-base font-semibold">
@@ -178,18 +181,18 @@ export default function SpotDetailsScreen() {
         </View>
 
         <View className="border-border mt-7 border-t pt-6">
-          <Text className="text-foreground text-base font-bold">O punkcie</Text>
-          <Text className="text-muted-foreground mt-2 text-sm leading-6">
+          <Text className="text-foreground text-lg font-bold">O punkcie</Text>
+          <Text className="text-muted-foreground mt-2 text-base leading-6">
             {spot.description || "Brak dodatkowego opisu dla tego ujęcia wody."}
           </Text>
         </View>
 
         <View className="border-border mt-6 border-t pt-6">
           <View className="flex-row items-center justify-between">
-            <Text className="text-foreground text-base font-bold">
+            <Text className="text-foreground text-lg font-bold">
               Opinie użytkowników
             </Text>
-            <Text className="text-muted-foreground text-xs font-medium">
+            <Text className="text-muted-foreground text-sm font-medium">
               {formatPolishCount(reviews.length, "wpis", "wpisy", "wpisów")}
             </Text>
           </View>
@@ -198,10 +201,10 @@ export default function SpotDetailsScreen() {
             <ActivityIndicator className="py-8" color={colors.primary} />
           ) : reviews.length === 0 ? (
             <View className="items-center py-8">
-              <Text className="text-muted-foreground text-sm">
+              <Text className="text-muted-foreground text-base">
                 Brak opinii dla tego punktu.
               </Text>
-              <Text className="text-muted-foreground mt-1 text-xs">
+              <Text className="text-muted-foreground mt-1 text-sm">
                 Bądź pierwszą osobą, która oceni to miejsce!
               </Text>
             </View>
@@ -213,7 +216,7 @@ export default function SpotDetailsScreen() {
                   className={index > 0 ? "border-border border-t pt-4" : ""}
                 >
                   <View className="flex-row items-center justify-between gap-2">
-                    <Text className="text-foreground flex-1 font-semibold">
+                    <Text className="text-foreground flex-1 text-base font-semibold">
                       {rev.userName}
                     </Text>
                     <StarRating
@@ -223,7 +226,7 @@ export default function SpotDetailsScreen() {
                     />
                   </View>
                   {Boolean(rev.comment) && (
-                    <Text className="text-muted-foreground mt-1.5 text-sm leading-5">
+                    <Text className="text-muted-foreground mt-1.5 text-base leading-6">
                       {rev.comment}
                     </Text>
                   )}

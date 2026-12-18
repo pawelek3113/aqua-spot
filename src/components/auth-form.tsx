@@ -107,10 +107,10 @@ export default function AuthForm({ mode }: AuthFormProps) {
       >
         <View className="w-full max-w-md grow self-center px-7 pt-4 pb-8">
           <View className="mb-6">
-            <Text className="text-foreground text-2xl font-bold tracking-tight">
+            <Text className="text-foreground text-3xl font-bold tracking-tight">
               {isRegister ? "Stwórz konto" : "Witaj ponownie"}
             </Text>
-            <Text className="text-muted-foreground mt-1.5 text-sm leading-5">
+            <Text className="text-muted-foreground mt-1.5 text-base leading-6">
               {isRegister
                 ? "Załóż konto, aby dodawać punkty i dzielić się opiniami."
                 : "Zaloguj się, aby wrócić do swojego konta."}
@@ -311,11 +311,11 @@ export default function AuthForm({ mode }: AuthFormProps) {
           </View>
 
           <View className="mt-5 flex-row flex-wrap justify-center gap-1.5">
-            <Text className="text-muted-foreground text-sm">
+            <Text className="text-muted-foreground text-base">
               {isRegister ? "Masz już konto?" : "Nie masz jeszcze konta?"}
             </Text>
             <Link
-              className="text-primary text-sm font-semibold"
+              className="text-primary text-base font-semibold"
               href={isRegister ? "/(auth)/login" : "/(auth)/register"}
             >
               {isRegister ? "Zaloguj się" : "Zarejestruj się"}

@@ -58,7 +58,8 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
     >
       <SymbolView
         name={config.icon}
-        size={13}
+        size={15}
+        weight="semibold"
         tintColor={isDark ? config.tintDark : config.tintLight}
       />
       <Text className={cn("text-xs font-semibold", config.text)}>{label}</Text>

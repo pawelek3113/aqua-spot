@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { IconBadge } from "@/components/ui/icon-badge";
 import { THEME_COLORS } from "@/constants/theme";
 import { useAuth } from "@/hooks/use-auth";
 import { signOut } from "@/services/auth.service";
@@ -62,21 +63,21 @@ export default function ProfileScreen() {
           <View className="mt-8 flex-1 justify-between">
             <View>
               <View className="flex-row items-center gap-4">
-                <View className="bg-accent size-14 items-center justify-center rounded-full">
-                  <Text className="text-accent-foreground text-xl font-bold">
+                <View className="bg-accent size-16 items-center justify-center rounded-full">
+                  <Text className="text-accent-foreground text-2xl font-bold">
                     {initial}
                   </Text>
                 </View>
 
                 <View className="flex-1">
                   <Text
-                    className="text-foreground text-xl font-bold"
+                    className="text-foreground text-2xl font-bold"
                     numberOfLines={1}
                   >
                     {displayName}
                   </Text>
                   <Text
-                    className="text-muted-foreground mt-0.5 text-sm"
+                    className="text-muted-foreground mt-0.5 text-base"
                     numberOfLines={1}
                   >
                     {user.email ?? "Brak adresu e-mail"}
@@ -85,33 +86,25 @@ export default function ProfileScreen() {
               </View>
 
               <View className="border-border mt-8 border-t">
-                <View className="border-border flex-row items-center gap-3.5 border-b py-4">
-                  <SymbolView
-                    name={{ ios: "person", android: "person" }}
-                    size={18}
-                    tintColor={colors.mutedForeground}
-                  />
+                <View className="border-border flex-row items-center gap-4 border-b py-4">
+                  <IconBadge name={{ ios: "person.fill", android: "person" }} />
                   <View className="flex-1">
-                    <Text className="text-muted-foreground text-xs font-medium">
+                    <Text className="text-muted-foreground text-sm font-medium">
                       Nazwa użytkownika
                     </Text>
-                    <Text className="text-foreground mt-0.5 text-base font-medium">
+                    <Text className="text-foreground mt-0.5 text-lg font-medium">
                       {user.username ? `@${user.username}` : "Nie ustawiono"}
                     </Text>
                   </View>
                 </View>
 
-                <View className="border-border flex-row items-center gap-3.5 border-b py-4">
-                  <SymbolView
-                    name={{ ios: "envelope", android: "mail" }}
-                    size={18}
-                    tintColor={colors.mutedForeground}
-                  />
+                <View className="border-border flex-row items-center gap-4 border-b py-4">
+                  <IconBadge name={{ ios: "envelope.fill", android: "mail" }} />
                   <View className="flex-1">
-                    <Text className="text-muted-foreground text-xs font-medium">
+                    <Text className="text-muted-foreground text-sm font-medium">
                       Adres e-mail
                     </Text>
-                    <Text className="text-foreground mt-0.5 text-base font-medium">
+                    <Text className="text-foreground mt-0.5 text-lg font-medium">
                       {user.email ?? "Brak adresu e-mail"}
                     </Text>
                   </View>
@@ -130,7 +123,7 @@ export default function ProfileScreen() {
 
             <Pressable
               accessibilityRole="button"
-              className="bg-secondary flex-row items-center justify-center gap-2 rounded-2xl px-4 py-4 active:opacity-80 disabled:opacity-60"
+              className="bg-secondary flex-row items-center justify-center gap-2.5 rounded-2xl px-4 py-4 active:opacity-80 disabled:opacity-60"
               disabled={isSigningOut}
               onPress={handleSignOut}
             >
@@ -142,7 +135,8 @@ export default function ProfileScreen() {
                     ios: "rectangle.portrait.and.arrow.right",
                     android: "logout",
                   }}
-                  size={17}
+                  size={20}
+                  weight="semibold"
                   tintColor={colors.destructive}
                 />
               )}
@@ -154,18 +148,17 @@ export default function ProfileScreen() {
         ) : (
           <View className="flex-1 justify-between">
             <View className="flex-1 justify-center">
-              <View className="bg-accent mb-5 size-14 items-center justify-center rounded-2xl">
-                <SymbolView
-                  name={{ ios: "drop.fill", android: "water_drop" }}
-                  size={26}
-                  tintColor={colors.primary}
-                />
-              </View>
+              <IconBadge
+                name={{ ios: "drop.fill", android: "water_drop" }}
+                size={30}
+                tintColor={colors.primary}
+                className="bg-accent mb-5 size-16"
+              />
 
-              <Text className="text-foreground text-2xl font-bold tracking-tight">
+              <Text className="text-foreground text-3xl font-bold tracking-tight">
                 Zaloguj się, aby kontynuować
               </Text>
-              <Text className="text-muted-foreground mt-2.5 text-base leading-6">
+              <Text className="text-muted-foreground mt-3 text-base leading-6">
                 Dodawaj nowe punkty z wodą i dziel się opiniami ze społecznością
                 Aqua Spot.
               </Text>

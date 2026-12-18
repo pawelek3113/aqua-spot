@@ -15,6 +15,7 @@ import {
   View,
 } from "react-native";
 
+import { IconBadge } from "@/components/ui/icon-badge";
 import { WATER_TYPE_LABELS } from "@/constants/spot-labels";
 import { THEME_COLORS } from "@/constants/theme";
 import { useAuth } from "@/hooks/use-auth";
@@ -92,7 +93,7 @@ export default function NewSpotScreen() {
       >
         <View className="w-full max-w-md gap-6 self-center">
           <View className="gap-2">
-            <Text className="text-foreground text-sm font-semibold">
+            <Text className="text-foreground text-base font-semibold">
               Nazwa punktu <Text className="text-destructive">*</Text>
             </Text>
             <TextInput
@@ -105,7 +106,7 @@ export default function NewSpotScreen() {
           </View>
 
           <View className="gap-2">
-            <Text className="text-foreground text-sm font-semibold">
+            <Text className="text-foreground text-base font-semibold">
               Typ ujęcia
             </Text>
             <View className="flex-row gap-2.5">
@@ -126,7 +127,7 @@ export default function NewSpotScreen() {
                     }`}
                   >
                     <Text
-                      className={`text-center text-xs leading-4 ${
+                      className={`text-center text-sm leading-5 ${
                         isSelected
                           ? "text-accent-foreground font-semibold"
                           : "text-muted-foreground font-medium"
@@ -141,17 +142,16 @@ export default function NewSpotScreen() {
           </View>
 
           <View className="border-border flex-row items-center justify-between gap-4 border-y py-4">
-            <View className="flex-1 flex-row items-center gap-3">
-              <SymbolView
+            <View className="flex-1 flex-row items-center gap-3.5">
+              <IconBadge
                 name={{ ios: "pawprint.fill", android: "pets" }}
-                size={18}
-                tintColor={forPets ? colors.primary : colors.mutedForeground}
+                tintColor={forPets ? colors.primary : undefined}
               />
               <View className="flex-1">
-                <Text className="text-foreground text-sm font-semibold">
+                <Text className="text-foreground text-base font-semibold">
                   Miska dla zwierząt
                 </Text>
-                <Text className="text-muted-foreground mt-0.5 text-xs leading-4">
+                <Text className="text-muted-foreground mt-0.5 text-sm leading-5">
                   Dostępna miska lub dolne ujęcie dla psów
                 </Text>
               </View>
@@ -171,7 +171,7 @@ export default function NewSpotScreen() {
           </View>
 
           <View className="gap-2">
-            <Text className="text-foreground text-sm font-semibold">
+            <Text className="text-foreground text-base font-semibold">
               Dodatkowe informacje{" "}
               <Text className="text-muted-foreground font-normal">
                 (opcjonalnie)
@@ -189,13 +189,14 @@ export default function NewSpotScreen() {
             />
           </View>
 
-          <View className="flex-row items-center gap-2 px-1">
+          <View className="flex-row items-center gap-2.5 px-1">
             <SymbolView
               name={{ ios: "mappin.and.ellipse", android: "location_on" }}
-              size={15}
+              size={18}
+              weight="semibold"
               tintColor={colors.primary}
             />
-            <Text className="text-muted-foreground flex-1 text-xs">
+            <Text className="text-muted-foreground flex-1 text-sm">
               {coords
                 ? `Lokalizacja: ${coords.latitude.toFixed(4)}, ${coords.longitude.toFixed(4)}`
                 : "Pobieranie lokalizacji GPS (domyślnie centrum)…"}
