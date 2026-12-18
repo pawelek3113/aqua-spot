@@ -91,7 +91,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
   return (
     <KeyboardAvoidingView
-      className="flex-1 bg-background"
+      className="bg-background flex-1"
       behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
       <ScrollView
@@ -103,20 +103,20 @@ export default function AuthForm({ mode }: AuthFormProps) {
         <View className="grow justify-center px-6 py-10">
           <View className="w-full max-w-md self-center">
             <View className="mb-8">
-              <Text className="mt-3 text-3xl font-bold text-foreground">
+              <Text className="text-foreground mt-3 text-3xl font-bold">
                 {isRegister ? "Stwórz konto" : "Witaj ponownie"}
               </Text>
-              <Text className="mt-2 text-base leading-6 text-muted-foreground">
+              <Text className="text-muted-foreground mt-2 text-base leading-6">
                 {isRegister
                   ? "Załóż konto, aby korzystać ze wszystkich możliwości Aqua Spot."
                   : "Zaloguj się, aby wrócić do swojego konta."}
               </Text>
             </View>
 
-            <View className="gap-5 rounded-3xl border border-border bg-card p-5 shadow-sm">
+            <View className="border-border bg-card gap-5 rounded-3xl border p-5 shadow-sm">
               {isRegister ? (
                 <View className="gap-2">
-                  <Text className="font-semibold text-card-foreground">
+                  <Text className="text-card-foreground font-semibold">
                     Nazwa użytkownika
                   </Text>
                   <Controller
@@ -129,7 +129,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                           autoCapitalize="none"
                           autoComplete="username"
                           autoCorrect={false}
-                          className="rounded-2xl border border-input bg-background px-4 py-3.5 text-base text-foreground placeholder:text-muted-foreground"
+                          className="border-input bg-background text-foreground placeholder:text-muted-foreground rounded-2xl border px-4 py-3.5 text-base"
                           onBlur={field.onBlur}
                           onChangeText={(value) => {
                             field.onChange(value);
@@ -142,7 +142,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                         {fieldState.error ? (
                           <Text
                             accessibilityRole="alert"
-                            className="text-sm leading-5 text-destructive"
+                            className="text-destructive text-sm leading-5"
                           >
                             {fieldState.error.message}
                           </Text>
@@ -150,7 +150,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                       </>
                     )}
                   />
-                  <Text className="text-sm leading-5 text-muted-foreground">
+                  <Text className="text-muted-foreground text-sm leading-5">
                     3-20 znaków: litery, cyfry i znak podkreślenia. Wielkość
                     liter nie ma znaczenia.
                   </Text>
@@ -158,7 +158,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
               ) : null}
 
               <View className="gap-2">
-                <Text className="font-semibold text-card-foreground">
+                <Text className="text-card-foreground font-semibold">
                   Adres e-mail
                 </Text>
                 <Controller
@@ -171,7 +171,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                         autoCapitalize="none"
                         autoComplete="email"
                         autoCorrect={false}
-                        className="rounded-2xl border border-input bg-background px-4 py-3.5 text-base text-foreground placeholder:text-muted-foreground"
+                        className="border-input bg-background text-foreground placeholder:text-muted-foreground rounded-2xl border px-4 py-3.5 text-base"
                         keyboardType="email-address"
                         onBlur={field.onBlur}
                         onChangeText={(value) => {
@@ -185,7 +185,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                       {fieldState.error ? (
                         <Text
                           accessibilityRole="alert"
-                          className="text-sm leading-5 text-destructive"
+                          className="text-destructive text-sm leading-5"
                         >
                           {fieldState.error.message}
                         </Text>
@@ -196,7 +196,9 @@ export default function AuthForm({ mode }: AuthFormProps) {
               </View>
 
               <View className="gap-2">
-                <Text className="font-semibold text-card-foreground">Hasło</Text>
+                <Text className="text-card-foreground font-semibold">
+                  Hasło
+                </Text>
                 <Controller
                   control={control}
                   name="password"
@@ -208,7 +210,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                         autoComplete={
                           isRegister ? "new-password" : "current-password"
                         }
-                        className="rounded-2xl border border-input bg-background px-4 py-3.5 text-base text-foreground placeholder:text-muted-foreground"
+                        className="border-input bg-background text-foreground placeholder:text-muted-foreground rounded-2xl border px-4 py-3.5 text-base"
                         onBlur={field.onBlur}
                         onChangeText={(value) => {
                           field.onChange(value);
@@ -222,7 +224,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                       {fieldState.error ? (
                         <Text
                           accessibilityRole="alert"
-                          className="text-sm leading-5 text-destructive"
+                          className="text-destructive text-sm leading-5"
                         >
                           {fieldState.error.message}
                         </Text>
@@ -234,7 +236,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
               {isRegister ? (
                 <View className="gap-2">
-                  <Text className="font-semibold text-card-foreground">
+                  <Text className="text-card-foreground font-semibold">
                     Powtórz hasło
                   </Text>
                   <Controller
@@ -246,7 +248,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                           accessibilityLabel="Powtórz hasło"
                           autoCapitalize="none"
                           autoComplete="new-password"
-                          className="rounded-2xl border border-input bg-background px-4 py-3.5 text-base text-foreground placeholder:text-muted-foreground"
+                          className="border-input bg-background text-foreground placeholder:text-muted-foreground rounded-2xl border px-4 py-3.5 text-base"
                           onBlur={field.onBlur}
                           onChangeText={(value) => {
                             field.onChange(value);
@@ -260,7 +262,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                         {fieldState.error ? (
                           <Text
                             accessibilityRole="alert"
-                            className="text-sm leading-5 text-destructive"
+                            className="text-destructive text-sm leading-5"
                           >
                             {fieldState.error.message}
                           </Text>
@@ -274,7 +276,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
               {errors.root?.server?.message ? (
                 <Text
                   accessibilityRole="alert"
-                  className="rounded-xl bg-muted px-4 py-3 text-sm leading-5 text-destructive"
+                  className="bg-muted text-destructive rounded-xl px-4 py-3 text-sm leading-5"
                 >
                   {errors.root.server.message}
                 </Text>
@@ -282,14 +284,14 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
               <Pressable
                 accessibilityRole="button"
-                className="mt-1 flex-row items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-4 disabled:opacity-60"
+                className="bg-primary mt-1 flex-row items-center justify-center gap-2 rounded-2xl px-4 py-4 disabled:opacity-60"
                 disabled={isSubmitting}
                 onPress={() => {
                   void handleSubmit(onSubmit)();
                 }}
               >
                 {isSubmitting ? <ActivityIndicator color="white" /> : null}
-                <Text className="font-bold text-primary-foreground">
+                <Text className="text-primary-foreground font-bold">
                   {isSubmitting
                     ? "Proszę czekać…"
                     : isRegister
@@ -304,7 +306,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                 {isRegister ? "Masz już konto?" : "Nie masz jeszcze konta?"}
               </Text>
               <Link
-                className="font-bold text-primary"
+                className="text-primary font-bold"
                 href={isRegister ? "/(auth)/login" : "/(auth)/register"}
               >
                 {isRegister ? "Zaloguj się" : "Zarejestruj się"}

@@ -11,7 +11,9 @@ const validValues = {
 
 function getErrorMessages(schema, values) {
   const result = schema.safeParse(values);
-  return result.success ? [] : result.error.issues.map((issue) => issue.message);
+  return result.success
+    ? []
+    : result.error.issues.map((issue) => issue.message);
 }
 
 describe("authentication form schema", () => {
