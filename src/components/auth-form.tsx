@@ -1,5 +1,5 @@
-import { Link, router } from "expo-router";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Link, router } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
 import {
   ActivityIndicator,
@@ -9,9 +9,11 @@ import {
   ScrollView,
   Text,
   TextInput,
+  useColorScheme,
   View,
 } from "react-native";
 
+import { THEME_COLORS } from "@/constants/theme";
 import { signIn, signUp } from "@/services/auth.service";
 import {
   createAuthFormSchema,
@@ -56,6 +58,9 @@ function getAuthErrorMessage(error: unknown, isRegister: boolean): string {
 
 export default function AuthForm({ mode }: AuthFormProps) {
   const isRegister = mode === "register";
+  const colorScheme = useColorScheme();
+  const colors = THEME_COLORS[colorScheme === "dark" ? "dark" : "light"];
+
   const {
     clearErrors,
     control,
@@ -100,23 +105,23 @@ export default function AuthForm({ mode }: AuthFormProps) {
         contentInsetAdjustmentBehavior="automatic"
         keyboardShouldPersistTaps="handled"
       >
-        <View className="grow justify-center px-6 py-10">
-          <View className="w-full max-w-md self-center">
+        <View className="w-full max-w-md grow justify-between self-center px-7 pt-8 pb-10">
+          <View>
             <View className="mb-8">
-              <Text className="text-foreground mt-3 text-3xl font-bold">
+              <Text className="text-foreground text-3xl font-bold tracking-tight">
                 {isRegister ? "Stwórz konto" : "Witaj ponownie"}
               </Text>
               <Text className="text-muted-foreground mt-2 text-base leading-6">
                 {isRegister
-                  ? "Załóż konto, aby korzystać ze wszystkich możliwości Aqua Spot."
+                  ? "Załóż konto, aby dodawać punkty i dzielić się opiniami."
                   : "Zaloguj się, aby wrócić do swojego konta."}
               </Text>
             </View>
 
-            <View className="border-border bg-card gap-5 rounded-3xl border p-5 shadow-sm">
+            <View className="gap-5">
               {isRegister ? (
                 <View className="gap-2">
-                  <Text className="text-card-foreground font-semibold">
+                  <Text className="text-foreground text-sm font-semibold">
                     Nazwa użytkownika
                   </Text>
                   <Controller
@@ -129,13 +134,14 @@ export default function AuthForm({ mode }: AuthFormProps) {
                           autoCapitalize="none"
                           autoComplete="username"
                           autoCorrect={false}
-                          className="border-input bg-background text-foreground placeholder:text-muted-foreground rounded-2xl border px-4 py-3.5 text-base"
+                          className="border-input bg-muted text-foreground rounded-2xl border px-4 py-4 text-base"
                           onBlur={field.onBlur}
                           onChangeText={(value) => {
                             field.onChange(value);
                             clearErrors("root.server");
                           }}
                           placeholder="np. aqua_123"
+                          placeholderTextColor={colors.mutedForeground}
                           ref={field.ref}
                           value={field.value}
                         />
@@ -150,15 +156,14 @@ export default function AuthForm({ mode }: AuthFormProps) {
                       </>
                     )}
                   />
-                  <Text className="text-muted-foreground text-sm leading-5">
-                    3-20 znaków: litery, cyfry i znak podkreślenia. Wielkość
-                    liter nie ma znaczenia.
+                  <Text className="text-muted-foreground text-xs leading-5">
+                    3-20 znaków: litery, cyfry i znak podkreślenia.
                   </Text>
                 </View>
               ) : null}
 
               <View className="gap-2">
-                <Text className="text-card-foreground font-semibold">
+                <Text className="text-foreground text-sm font-semibold">
                   Adres e-mail
                 </Text>
                 <Controller
@@ -171,7 +176,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                         autoCapitalize="none"
                         autoComplete="email"
                         autoCorrect={false}
-                        className="border-input bg-background text-foreground placeholder:text-muted-foreground rounded-2xl border px-4 py-3.5 text-base"
+                        className="border-input bg-muted text-foreground rounded-2xl border px-4 py-4 text-base"
                         keyboardType="email-address"
                         onBlur={field.onBlur}
                         onChangeText={(value) => {
@@ -179,6 +184,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                           clearErrors("root.server");
                         }}
                         placeholder="np. jan@example.com"
+                        placeholderTextColor={colors.mutedForeground}
                         ref={field.ref}
                         value={field.value}
                       />
@@ -196,7 +202,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
               </View>
 
               <View className="gap-2">
-                <Text className="text-card-foreground font-semibold">
+                <Text className="text-foreground text-sm font-semibold">
                   Hasło
                 </Text>
                 <Controller
@@ -210,13 +216,14 @@ export default function AuthForm({ mode }: AuthFormProps) {
                         autoComplete={
                           isRegister ? "new-password" : "current-password"
                         }
-                        className="border-input bg-background text-foreground placeholder:text-muted-foreground rounded-2xl border px-4 py-3.5 text-base"
+                        className="border-input bg-muted text-foreground rounded-2xl border px-4 py-4 text-base"
                         onBlur={field.onBlur}
                         onChangeText={(value) => {
                           field.onChange(value);
                           clearErrors("root.server");
                         }}
                         placeholder="Co najmniej 6 znaków"
+                        placeholderTextColor={colors.mutedForeground}
                         ref={field.ref}
                         secureTextEntry
                         value={field.value}
@@ -236,7 +243,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
               {isRegister ? (
                 <View className="gap-2">
-                  <Text className="text-card-foreground font-semibold">
+                  <Text className="text-foreground text-sm font-semibold">
                     Powtórz hasło
                   </Text>
                   <Controller
@@ -248,13 +255,14 @@ export default function AuthForm({ mode }: AuthFormProps) {
                           accessibilityLabel="Powtórz hasło"
                           autoCapitalize="none"
                           autoComplete="new-password"
-                          className="border-input bg-background text-foreground placeholder:text-muted-foreground rounded-2xl border px-4 py-3.5 text-base"
+                          className="border-input bg-muted text-foreground rounded-2xl border px-4 py-4 text-base"
                           onBlur={field.onBlur}
                           onChangeText={(value) => {
                             field.onChange(value);
                             clearErrors("root.server");
                           }}
                           placeholder="Wpisz hasło ponownie"
+                          placeholderTextColor={colors.mutedForeground}
                           ref={field.ref}
                           secureTextEntry
                           value={field.value}
@@ -276,7 +284,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
               {errors.root?.server?.message ? (
                 <Text
                   accessibilityRole="alert"
-                  className="bg-muted text-destructive rounded-xl px-4 py-3 text-sm leading-5"
+                  className="bg-destructive/10 text-destructive rounded-xl px-4 py-3 text-sm leading-5"
                 >
                   {errors.root.server.message}
                 </Text>
@@ -284,14 +292,16 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
               <Pressable
                 accessibilityRole="button"
-                className="bg-primary mt-1 flex-row items-center justify-center gap-2 rounded-2xl px-4 py-4 disabled:opacity-60"
+                className="bg-primary mt-2 flex-row items-center justify-center gap-2 rounded-2xl px-4 py-4 active:opacity-85 disabled:opacity-60"
                 disabled={isSubmitting}
                 onPress={() => {
                   void handleSubmit(onSubmit)();
                 }}
               >
-                {isSubmitting ? <ActivityIndicator color="white" /> : null}
-                <Text className="text-primary-foreground font-bold">
+                {isSubmitting ? (
+                  <ActivityIndicator color={colors.primaryForeground} />
+                ) : null}
+                <Text className="text-primary-foreground text-base font-semibold">
                   {isSubmitting
                     ? "Proszę czekać…"
                     : isRegister
@@ -300,18 +310,18 @@ export default function AuthForm({ mode }: AuthFormProps) {
                 </Text>
               </Pressable>
             </View>
+          </View>
 
-            <View className="mt-6 flex-row flex-wrap justify-center gap-1">
-              <Text className="text-muted-foreground">
-                {isRegister ? "Masz już konto?" : "Nie masz jeszcze konta?"}
-              </Text>
-              <Link
-                className="text-primary font-bold"
-                href={isRegister ? "/(auth)/login" : "/(auth)/register"}
-              >
-                {isRegister ? "Zaloguj się" : "Zarejestruj się"}
-              </Link>
-            </View>
+          <View className="mt-10 flex-row flex-wrap justify-center gap-1.5">
+            <Text className="text-muted-foreground text-sm">
+              {isRegister ? "Masz już konto?" : "Nie masz jeszcze konta?"}
+            </Text>
+            <Link
+              className="text-primary text-sm font-semibold"
+              href={isRegister ? "/(auth)/login" : "/(auth)/register"}
+            >
+              {isRegister ? "Zaloguj się" : "Zarejestruj się"}
+            </Link>
           </View>
         </View>
       </ScrollView>
