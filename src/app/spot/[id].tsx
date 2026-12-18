@@ -3,8 +3,6 @@ import { SymbolView } from "expo-symbols";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
-  Linking,
-  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -17,23 +15,10 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { WATER_TYPE_LABELS } from "@/constants/spot-labels";
 import { THEME_COLORS } from "@/constants/theme";
 import { useSpot } from "@/hooks/use-spots";
+import { openMapsNavigation } from "@/lib/geo";
+import { formatPolishCount } from "@/lib/utils";
 import { getSpotReviews } from "@/services/spots.service";
 import type { Review } from "@/types/spot";
-
-function formatPolishCount(
-  count: number,
-  one: string,
-  few: string,
-  many: string,
-): string {
-  if (count === 1) return `${count} ${one}`;
-  const mod10 = count % 10;
-  const mod100 = count % 100;
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
-    return `${count} ${few}`;
-  }
-  return `${count} ${many}`;
-}
 
 export default function SpotDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -66,20 +51,11 @@ export default function SpotDetailsScreen() {
 
   const handleNavigate = () => {
     if (!spot) return;
-    const { latitude, longitude, name } = spot;
-    const label = encodeURIComponent(name);
-
-    const url = Platform.select({
-      ios: `maps:0,0?q=${label}@${latitude},${longitude}`,
-      android: `geo:0,0?q=${latitude},${longitude}(${label})`,
-      default: `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`,
-    });
-
-    if (url) {
-      Linking.openURL(url).catch((err) =>
-        console.error("Nie udało się otworzyć map:", err),
-      );
-    }
+    openMapsNavigation({
+      latitude: spot.latitude,
+      longitude: spot.longitude,
+      label: spot.name,
+    }).catch((err) => console.error("Nie udało się otworzyć map:", err));
   };
 
   if (isSpotLoading) {
