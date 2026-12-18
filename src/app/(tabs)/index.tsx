@@ -1,9 +1,8 @@
 import { Map, type MapActionContext } from "@/components/map";
-import { SPOT_STATUS_LABELS } from "@/constants/spot-labels";
+import { SpotMarker } from "@/components/map/spot-marker";
 import { THEME_COLORS } from "@/constants/theme";
 import { useSpots } from "@/hooks/use-spots";
 import { findNearestSpot } from "@/lib/geo";
-import { SpotStatus } from "@/types/spot";
 import { useRouter } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import {
@@ -13,14 +12,7 @@ import {
   useColorScheme,
   View,
 } from "react-native";
-import { Marker } from "react-native-maps";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-const SPOT_STATUS_COLOR: Record<SpotStatus, string> = {
-  broken: "#EB9A7A",
-  winter_closed: "#9A7AEB",
-  working: "#7AEB9A",
-} as const;
 
 export default function MapScreen() {
   // const { spots, isLoading, error } = useSpots();
@@ -124,11 +116,9 @@ export default function MapScreen() {
         ]}
       >
         {spots.map((s) => (
-          <Marker
+          <SpotMarker
             key={s.id}
-            coordinate={{ latitude: s.latitude, longitude: s.longitude }}
-            pinColor={SPOT_STATUS_COLOR[s.status]}
-            accessibilityLabel={`${s.name}, status: ${SPOT_STATUS_LABELS[s.status]}`}
+            spot={s}
             onPress={() => router.push(`/spot/${s.id}`)}
           />
         ))}

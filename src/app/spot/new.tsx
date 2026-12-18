@@ -1,17 +1,23 @@
+import { useRouter } from "expo-router";
+import { SymbolView } from "expo-symbols";
 import { useState } from "react";
 import {
   ActivityIndicator,
   Alert,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   Switch,
   Text,
   TextInput,
+  useColorScheme,
   View,
 } from "react-native";
-import { useRouter } from "expo-router";
 
+import { IconBadge } from "@/components/ui/icon-badge";
 import { WATER_TYPE_LABELS } from "@/constants/spot-labels";
+import { THEME_COLORS } from "@/constants/theme";
 import { useAuth } from "@/hooks/use-auth";
 import { useLocation } from "@/hooks/use-location";
 import { useCreateSpot } from "@/hooks/use-spots";
@@ -24,6 +30,8 @@ export default function NewSpotScreen() {
   const { isAuthenticated } = useAuth();
   const { coords } = useLocation();
   const createSpotMutation = useCreateSpot();
+  const colorScheme = useColorScheme();
+  const colors = THEME_COLORS[colorScheme === "dark" ? "dark" : "light"];
 
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
@@ -31,7 +39,6 @@ export default function NewSpotScreen() {
   const [forPets, setForPets] = useState(false);
 
   const handleSubmit = async () => {
-    // 1. Sprawdzenie uwierzytelnienia
     if (!isAuthenticated) {
       Alert.alert(
         "Wymagane logowanie",
@@ -44,13 +51,11 @@ export default function NewSpotScreen() {
       return;
     }
 
-    // 2. Walidacja nazwy
     if (!name.trim()) {
       Alert.alert("Brak nazwy", "Wpisz nazwę punktu wody.");
       return;
     }
 
-    // 3. Pozycja GPS (z hooka lub fallback)
     const latitude = coords?.latitude ?? 52.2297;
     const longitude = coords?.longitude ?? 21.0122;
 
@@ -76,122 +81,146 @@ export default function NewSpotScreen() {
   };
 
   return (
-    <ScrollView
+    <KeyboardAvoidingView
       className="bg-background flex-1"
-      contentContainerClassName="p-5 pb-12"
-      contentInsetAdjustmentBehavior="automatic"
-      keyboardShouldPersistTaps="handled"
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
     >
-      {/* 1. NAZWA */}
-      <View className="mb-5">
-        <Text className="text-foreground mb-2 text-sm font-semibold">
-          Nazwa punktu <Text className="text-destructive">*</Text>
-        </Text>
-        <TextInput
-          value={name}
-          onChangeText={setName}
-          placeholder="np. Poidełko w Parku Saskim"
-          placeholderTextColor="#94a3b8"
-          className="border-border bg-card text-foreground rounded-2xl border px-4 py-3.5 text-base shadow-sm"
-        />
-      </View>
-
-      {/* 2. TYP UJĘCIA */}
-      <View className="mb-5">
-        <Text className="text-foreground mb-2 text-sm font-semibold">
-          Typ ujęcia
-        </Text>
-        <View className="flex-row gap-2">
-          {WATER_TYPES.map((type) => {
-            const isSelected = waterType === type;
-            const label = WATER_TYPE_LABELS[type] ?? type;
-
-            return (
-              <Pressable
-                key={type}
-                onPress={() => setWaterType(type)}
-                className={`flex-1 items-center justify-center rounded-2xl border p-3 ${
-                  isSelected
-                    ? "border-primary bg-accent"
-                    : "border-border bg-card"
-                }`}
-              >
-                <Text
-                  className={`text-center text-xs font-semibold ${
-                    isSelected
-                      ? "text-accent-foreground font-bold"
-                      : "text-muted-foreground"
-                  }`}
-                >
-                  {label}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-      </View>
-
-      {/* 3. DLA ZWIERZĄT */}
-      <View className="border-border bg-card mb-5 flex-row items-center justify-between rounded-2xl border p-4 shadow-sm">
-        <View className="flex-1 pr-4">
-          <Text className="text-foreground font-semibold">
-            Miska dla zwierząt
-          </Text>
-          <Text className="text-muted-foreground mt-0.5 text-xs">
-            Czy przy kraniku znajduje się miska lub dolne ujęcie dla psów?
-          </Text>
-        </View>
-        <Switch
-          value={forPets}
-          onValueChange={setForPets}
-          trackColor={{ false: "#94a3b8", true: "#38bdf8" }}
-          thumbColor={forPets ? "#0284c7" : "#f1f5f9"}
-        />
-      </View>
-
-      {/* 4. OPIS */}
-      <View className="mb-5">
-        <Text className="text-foreground mb-2 text-sm font-semibold">
-          Dodatkowe informacje (opcjonalnie)
-        </Text>
-        <TextInput
-          value={description}
-          onChangeText={setDescription}
-          placeholder="np. Kranik uruchamia się przyciskiem z prawej strony..."
-          placeholderTextColor="#94a3b8"
-          multiline
-          numberOfLines={4}
-          textAlignVertical="top"
-          className="border-border bg-card text-foreground min-h-[100px] rounded-2xl border p-4 text-base shadow-sm"
-        />
-      </View>
-
-      {/* 5. POZYCJA GPS */}
-      <View className="border-border bg-accent/40 mb-6 rounded-2xl border p-4">
-        <Text className="text-accent-foreground text-xs font-medium">
-          📍 Współrzędne punktu:{" "}
-          {coords
-            ? `${coords.latitude.toFixed(4)}, ${coords.longitude.toFixed(4)}`
-            : "Pobieranie pozycji GPS (domyślnie centrum)..."}
-        </Text>
-      </View>
-
-      {/* PRZYCISK ZAPISU */}
-      <Pressable
-        onPress={handleSubmit}
-        disabled={createSpotMutation.isPending}
-        className={`bg-primary flex-row items-center justify-center rounded-2xl py-4 shadow-sm active:opacity-90 ${
-          createSpotMutation.isPending ? "opacity-60" : ""
-        }`}
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName="px-6 pt-6 pb-12"
+        contentInsetAdjustmentBehavior="automatic"
+        keyboardShouldPersistTaps="handled"
       >
-        {createSpotMutation.isPending ? (
-          <ActivityIndicator color="#ffffff" />
-        ) : (
-          <Text className="text-primary-foreground text-base font-bold">
-            Dodaj punkt
-          </Text>
-        )}
-      </Pressable>
-    </ScrollView>
+        <View className="w-full max-w-md gap-6 self-center">
+          <View className="gap-2">
+            <Text className="text-foreground text-base font-semibold">
+              Nazwa punktu <Text className="text-destructive">*</Text>
+            </Text>
+            <TextInput
+              value={name}
+              onChangeText={setName}
+              placeholder="np. Poidełko w Parku Saskim"
+              placeholderTextColor={colors.mutedForeground}
+              className="border-input bg-muted text-foreground rounded-2xl border px-4 py-3.5 text-base"
+            />
+          </View>
+
+          <View className="gap-2">
+            <Text className="text-foreground text-base font-semibold">
+              Typ ujęcia
+            </Text>
+            <View className="flex-row gap-2.5">
+              {WATER_TYPES.map((type) => {
+                const isSelected = waterType === type;
+                const label = WATER_TYPE_LABELS[type] ?? type;
+
+                return (
+                  <Pressable
+                    key={type}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: isSelected }}
+                    onPress={() => setWaterType(type)}
+                    className={`flex-1 items-center justify-center rounded-2xl border px-2.5 py-3.5 ${
+                      isSelected
+                        ? "border-primary bg-accent"
+                        : "border-input bg-muted"
+                    }`}
+                  >
+                    <Text
+                      className={`text-center text-sm leading-5 ${
+                        isSelected
+                          ? "text-accent-foreground font-semibold"
+                          : "text-muted-foreground font-medium"
+                      }`}
+                    >
+                      {label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
+
+          <View className="border-border flex-row items-center justify-between gap-4 border-y py-4">
+            <View className="flex-1 flex-row items-center gap-3.5">
+              <IconBadge
+                name={{ ios: "pawprint.fill", android: "pets" }}
+                tintColor={forPets ? colors.primary : undefined}
+              />
+              <View className="flex-1">
+                <Text className="text-foreground text-base font-semibold">
+                  Miska dla zwierząt
+                </Text>
+                <Text className="text-muted-foreground mt-0.5 text-sm leading-5">
+                  Dostępna miska lub dolne ujęcie dla psów
+                </Text>
+              </View>
+            </View>
+            <Switch
+              value={forPets}
+              onValueChange={setForPets}
+              trackColor={{ false: colors.border, true: colors.primary }}
+              thumbColor={
+                Platform.OS === "android"
+                  ? forPets
+                    ? colors.primaryForeground
+                    : colors.muted
+                  : undefined
+              }
+            />
+          </View>
+
+          <View className="gap-2">
+            <Text className="text-foreground text-base font-semibold">
+              Dodatkowe informacje{" "}
+              <Text className="text-muted-foreground font-normal">
+                (opcjonalnie)
+              </Text>
+            </Text>
+            <TextInput
+              value={description}
+              onChangeText={setDescription}
+              placeholder="np. Kranik uruchamia się przyciskiem z prawej strony…"
+              placeholderTextColor={colors.mutedForeground}
+              multiline
+              numberOfLines={4}
+              textAlignVertical="top"
+              className="border-input bg-muted text-foreground min-h-27 rounded-2xl border p-4 text-base"
+            />
+          </View>
+
+          <View className="flex-row items-center gap-2.5 px-1">
+            <SymbolView
+              name={{ ios: "mappin.and.ellipse", android: "location_on" }}
+              size={18}
+              weight="semibold"
+              tintColor={colors.primary}
+            />
+            <Text className="text-muted-foreground flex-1 text-sm">
+              {coords
+                ? `Lokalizacja: ${coords.latitude.toFixed(4)}, ${coords.longitude.toFixed(4)}`
+                : "Pobieranie lokalizacji GPS (domyślnie centrum)…"}
+            </Text>
+          </View>
+
+          <Pressable
+            accessibilityRole="button"
+            onPress={handleSubmit}
+            disabled={createSpotMutation.isPending}
+            className={`bg-primary flex-row items-center justify-center rounded-2xl py-4 active:opacity-85 ${
+              createSpotMutation.isPending ? "opacity-60" : ""
+            }`}
+          >
+            {createSpotMutation.isPending ? (
+              <ActivityIndicator color={colors.primaryForeground} />
+            ) : (
+              <Text className="text-primary-foreground text-base font-semibold">
+                Dodaj punkt
+              </Text>
+            )}
+          </Pressable>
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import { createAuthFormSchema } from "../src/utils/auth-form-schema.ts";
+import { createAuthFormSchema } from "../src/schemas/auth-form.schema.ts";
 
 const validValues = {
   username: "aqua_spot",

@@ -1,3 +1,5 @@
+import { Linking, Platform } from "react-native";
+
 import type { Coords } from "@/hooks/use-location";
 import type { Spot } from "@/types/spot";
 
@@ -22,4 +24,20 @@ export function findNearestSpot(origin: Coords, spots: Spot[]): Spot | null {
   }
 
   return nearest;
+}
+
+export function openMapsNavigation({
+  latitude,
+  longitude,
+  label,
+}: Coords & { label: string }): Promise<void> {
+  const encodedLabel = encodeURIComponent(label);
+  const url = Platform.select({
+    ios: `maps:0,0?q=${encodedLabel}@${latitude},${longitude}`,
+    android: `geo:0,0?q=${latitude},${longitude}(${encodedLabel})`,
+    default: `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`,
+  });
+
+  if (!url) return Promise.resolve();
+  return Linking.openURL(url);
 }
