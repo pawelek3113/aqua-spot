@@ -185,7 +185,7 @@ export default function NewSpotScreen() {
               multiline
               numberOfLines={4}
               textAlignVertical="top"
-              className="border-input bg-muted text-foreground min-h-[108px] rounded-2xl border p-4 text-base"
+              className="border-input bg-muted text-foreground min-h-27 rounded-2xl border p-4 text-base"
             />
           </View>
 
