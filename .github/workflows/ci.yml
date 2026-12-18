@@ -39,6 +39,9 @@ jobs:
       - name: Check formatting with Prettier
         run: bun run format:check
 
+      - name: Generate Expo TypeScript types
+        run: bunx expo customize tsconfig.json
+
       - name: Run TypeScript typecheck
         run: bun run typecheck
 
