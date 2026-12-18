@@ -7,14 +7,13 @@
     "icon": "./assets/images/icon.png",
     "scheme": "aquaspot",
     "userInterfaceStyle": "automatic",
-    "platforms": [
-      "ios",
-      "android"
-    ],
+    "platforms": ["ios", "android"],
     "ios": {
+      "bundleIdentifier": "com.aquaspot.app",
       "icon": "./assets/expo.icon"
     },
     "android": {
+      "package": "com.aquaspot.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
