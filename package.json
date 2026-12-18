@@ -65,6 +65,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
+    "seed": "bun scripts/seed-spots.ts",
     "prepare": "husky"
   },
   "lint-staged": {
