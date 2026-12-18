@@ -58,7 +58,8 @@ const SEED_SPOTS: SeedSpot[] = [
         userId: "seed-user-1",
         userName: "Leon S. Kennedy",
         rating: 5,
-        comment: "Super ciśnienie, woda chłodna i smaczna. Idealne po spacerze Piotrkowską!",
+        comment:
+          "Super ciśnienie, woda chłodna i smaczna. Idealne po spacerze Piotrkowską!",
       },
       {
         id: "rev-2",
@@ -167,7 +168,8 @@ const SEED_SPOTS: SeedSpot[] = [
         userId: "seed-user-5",
         userName: "Mr X",
         rating: 5,
-        comment: "Działa cały rok nawet zimą, wygodnie napełnić większą butelkę.",
+        comment:
+          "Działa cały rok nawet zimą, wygodnie napełnić większą butelkę.",
       },
     ],
   },
@@ -221,7 +223,8 @@ const SEED_SPOTS: SeedSpot[] = [
         userId: "seed-user-4",
         userName: "Batman",
         rating: 4,
-        comment: "Bardzo przydatne miejsce na spacerze w parku, pies też skorzystał.",
+        comment:
+          "Bardzo przydatne miejsce na spacerze w parku, pies też skorzystał.",
       },
     ],
   },

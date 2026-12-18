@@ -1,4 +1,9 @@
 node_modules
 .expo
+.husky/_
 dist
 bun.lock
+ios
+android
+example
+DOCS
